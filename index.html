@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="أكاديمية الروبوتيك: 49 درساً في أنواع أردوينو، الحساسات، المحركات، والبرمجة مع فروض (5 نقاط/سؤال)، فصل النقاط، وتحليل روابط Wokwi بقفل صارم.">
-<title>أكاديمية الروبوتيك | 49 درساً + فروض + تحليل Wokwi بقفل صارم</title>
+<meta name="description" content="أكاديمية الروبوتيك: 49 درساً كاملاً في أنواع أردوينو، الحساسات، المحركات، والبرمجة مع فروض (5 نقاط/سؤال)، فحص صارم لكود مشروع Wokwi، ونظام إرسال تلقائي لأسئلة التلاميذ.">
+<title>أكاديمية الروبوتيك | 49 درساً + فروض + فحص صارم لمشاريع Wokwi</title>
 <style>
 :root{--bg:#081225;--panel:#111f38;--panel2:#172945;--text:#eef4ff;--muted:#a9bad4;--accent:#39c6d6;--accent2:#7c8cff;--good:#35c58b;--warn:#f5a623;--bad:#ff6b6b;--border:#2a3e5e}
 *{box-sizing:border-box}
@@ -17,6 +17,7 @@ button,.btn{border:0;border-radius:12px;padding:10px 15px;background:var(--panel
 button:hover,.btn:hover{filter:brightness(1.18)}
 button.primary,.btn.primary{background:linear-gradient(120deg,#17aebd,#6478ed);color:white}
 button.exam-btn{background:linear-gradient(120deg,#d97706,#b45309);color:white}
+button.chat-btn{background:linear-gradient(120deg,#16a34a,#0d9488);color:white}
 button:disabled{opacity:.42;cursor:not-allowed}
 main{max-width:1180px;margin:28px auto;padding:0 18px}
 .hero{padding:34px 26px;border:1px solid var(--border);border-radius:24px;background:linear-gradient(125deg,#142b4b,#101b32 65%,#202d56);display:grid;grid-template-columns:1.5fr 1fr;gap:20px;align-items:center}
@@ -58,8 +59,11 @@ main{max-width:1180px;margin:28px auto;padding:0 18px}
 .feedback{font-weight:bold;margin-top:8px}
 .checkline{display:flex;gap:10px;align-items:flex-start;margin:10px 0;color:var(--muted)}
 input[type=checkbox]{accent-color:var(--accent);margin-top:8px;transform:scale(1.15)}
-input[type=url]{width:100%;padding:10px;border-radius:10px;border:1px solid var(--border);background:#081225;color:white;margin:8px 0}
-.analysis-report{background:#0b182e;border:1px solid var(--border);border-radius:12px;padding:12px;margin-top:12px;font-size:14px}
+input[type=url],input[type=text],input[type=password],textarea,select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:#081225;color:white;margin:8px 0;font-family:Tahoma,Arial,sans-serif}
+textarea{min-height:95px;resize:vertical}
+.chat-messages{max-height:320px;overflow-y:auto;background:#081225;border:1px solid var(--border);border-radius:14px;padding:12px;margin:12px 0;display:flex;flex-direction:column;gap:10px}
+.msg-item{background:#132440;border:1px solid var(--border);border-radius:12px;padding:10px 12px}
+.msg-meta{font-size:12px;color:#7fe8ed;margin-bottom:4px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .points-split{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
 .split-card{background:#0b182e;border:1px solid var(--border);border-radius:14px;padding:14px}
 footer{text-align:center;color:var(--muted);padding:35px 15px;border-top:1px solid var(--border);margin-top:40px}
@@ -73,6 +77,7 @@ footer{text-align:center;color:var(--muted);padding:35px 15px;border-top:1px sol
 <nav>
 <button id="navHome" type="button">الرئيسية</button>
 <button id="navLessons" type="button">49 درساً والفروض</button>
+<button id="navChat" type="button">شات التلاميذ 💬</button>
 <button id="navProgress" type="button">تقدمي ونقاطي</button>
 <button id="navAbout" type="button">حول الأكاديمية</button>
 </nav>
@@ -82,17 +87,18 @@ footer{text-align:center;color:var(--muted);padding:35px 15px;border-top:1px sol
 <section id="homePage">
 <div class="hero">
 <div>
-<span class="tag">49 درساً • تحليل رابط مشروع Wokwi + قفل صارم • فروض (5 نقاط/سؤال)</span>
+<span class="tag">49 درساً كاملاً • فحص صارم لكود مشروع Wokwi • فروض (5 نقاط/سؤال) • إرسال تلقائي للأستاذ</span>
 <h1>49 درساً في الأردوينو، الحساسات، المحركات، والبرمجة بنظام تحقق صارم</h1>
-<p>أدخل رابط مشروعك في Wokwi ليحلله النظام؛ إذا لم تُنفّذ التعليمات فلن يُسمح بإكمال الدرس، ولن يُفتح الدرس التالي أو الفرض التالي، مع فصل كامل بين <strong>نقط الدروس</strong> و<strong>نقط الفروض</strong> (5 نقاط لكل سؤال).</p>
+<p>يتضمن المسار 49 درساً كاملاً وفروضاً دورية (5 نقاط لكل سؤال)، مع قفل تسلسلي وفحص صارم لكود مشروع Wokwi لرفض المشاريع الخاوية والأكواد الجاهزة المنسوخة، إضافة إلى <strong>نظام الشات</strong> الذي يرسل رسالة التلميذ تلقائياً إلى الأستاذ عبر النظام دون توجيه التلميذ لواتساب.</p>
 <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
 <button id="startBtn" type="button" class="primary">ابدأ الدرس 1 من 49 ←</button>
-<button id="goExamsBtn" type="button" class="exam-btn">الفروض التقييمية (5 نقاط / سؤال) 📝</button>
+<button id="goChatBtn" type="button" class="chat-btn">افتح شات التلاميذ 💬</button>
+<button id="goExamsBtn" type="button" class="exam-btn">الفروض التقييمية 📝</button>
 </div>
 </div>
 <div class="card" style="text-align:center">
-<h3 style="margin-top:0;color:#fca5a5">قواعد القفل الصارم</h3>
-<p class="muted" style="margin:0">• إجمالي الدروس: <strong>49 درساً</strong><br>• تحليل رابط مشروع Wokwi قبل الإكمال<br>• قفل تسلسلي للدروس والفروض<br>• كل سؤال في الفرض = <strong>5 نقاط</strong></p>
+<h3 style="margin-top:0;color:#6ee7b7">رفض المشاريع الخاوية</h3>
+<p class="muted" style="margin:0">• فحص رابط المشروع وكود sketch.ino<br>• رفض المشاريع الفارغة بدون منطق برمجي<br>• رفض نسخ كود الدرس حرفياً<br>• 49 درساً + 7 فروض (5 نقاط/سؤال)</p>
 </div>
 </div>
 
@@ -135,6 +141,57 @@ footer{text-align:center;color:var(--muted);padding:35px 15px;border-top:1px sol
 <div id="examContent"></div>
 </section>
 
+<section id="chatPage" class="hidden">
+<div class="section-title">
+<h2>شات أسئلة وملاحظات التلاميذ 💬</h2>
+<span class="muted">يرسل النظام رسالة التلميذ تلقائياً إلى الأستاذ</span>
+</div>
+
+<div class="lesson-box">
+<h3>إرسال سؤال أو رسالة جديدة</h3>
+<label>اسم التلميذ أو لقبه:</label>
+<input type="text" id="studentNameInput" placeholder="مثال: يوسف - الدرس 16">
+
+<label>الموضوع / الدرس المرتبط:</label>
+<select id="studentTopicSelect">
+<option value="سؤال عام في الروبوتيك">سؤال عام في الروبوتيك</option>
+<option value="أنواع الأردوينو">أنواع الأردوينو</option>
+<option value="الحساسات">الحساسات</option>
+<option value="المحركات">المحركات</option>
+<option value="البرمجة والكود">البرمجة والكود</option>
+<option value="مشروع ورابط Wokwi">مشروع ورابط Wokwi</option>
+<option value="الفرض التقييمي">الفرض التقييمي</option>
+</select>
+
+<label>اكتب سؤالك أو ما تريد قوله:</label>
+<textarea id="studentMsgInput" placeholder="اكتب سؤالك أو ملاحظتك هنا بوضوح..."></textarea>
+
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<button type="button" class="chat-btn" id="sendStudentMsgBtn">إرسال عبر النظام إلى الأستاذ 📩</button>
+</div>
+<div id="chatSendFeedback" class="feedback"></div>
+
+<h3 style="margin-top:22px">سجل الأسئلة والرسائل في هذا الجهاز</h3>
+<div class="chat-messages" id="chatMessagesList"></div>
+
+<div class="notice" style="margin-top:24px">
+<strong>🔒 إعدادات الاستقبال التلقائي الخاصة بالأستاذ (مخفية عن التلاميذ):</strong>
+<p class="muted" style="margin:4px 0 8px;font-size:13px">أدخل الرمز السري للأستاذ لضبط رابط الاستقبال التلقائي ليصلك السؤال مباشرة من النظام دون إظهار بياناتك للتلميذ.</p>
+<div id="teacherUnlockBox" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+<input type="password" id="teacherPinInput" placeholder="أدخل الرمز السري للأستاذ" style="max-width:280px;margin:0">
+<button type="button" id="unlockTeacherBtn">فتح إعدادات الأستاذ</button>
+<span id="teacherPinMsg" class="muted" style="font-size:13px"></span>
+</div>
+<div id="teacherPrivatePanel" class="hidden" style="margin-top:10px">
+<input type="password" id="teacherEndpointSecret" placeholder="رابط الاستقبال التلقائي (مثال: https://formspree.io/f/xxxxxxx)">
+<button type="button" id="saveTeacherContactBtn" style="margin-top:6px">حفظ إعداد الاستقبال التلقائي</button>
+<button type="button" id="lockTeacherBtn" style="margin-top:6px">إخفاء وإغلاق الإعدادات</button>
+<span id="contactSavedMsg" class="muted" style="margin-inline-start:10px"></span>
+</div>
+</div>
+</div>
+</section>
+
 <section id="progressPage" class="hidden">
 <div class="section-title"><h2>لوحة تقدمي ونقاطي (49 درساً + الفروض)</h2></div>
 <div class="card">
@@ -144,7 +201,7 @@ footer{text-align:center;color:var(--muted);padding:35px 15px;border-top:1px sol
 <div class="points-split">
 <div class="split-card">
 <h4 style="margin:0 0 6px;color:#6ee7b7">📘 نقط الدروس: <span id="progLessonPts">0</span> نقطة</h4>
-<p class="muted" style="margin:0;font-size:13px">سؤال صحيح (+20) + تحليل رابط مشروع Wokwi (+30) + إتمام الدرس (+50).</p>
+<p class="muted" style="margin:0;font-size:13px">سؤال صحيح (+20) + فحص مشروع Wokwi (+30) + إتمام الدرس (+50).</p>
 </div>
 <div class="split-card">
 <h4 style="margin:0 0 6px;color:#ffd166">📝 نقط الفروض: <span id="progExamPts">0</span> نقطة</h4>
@@ -159,60 +216,72 @@ footer{text-align:center;color:var(--muted);padding:35px 15px;border-top:1px sol
 
 <section id="aboutPage" class="hidden">
 <div class="card">
-<h2>حول نظام الـ 49 درساً والتحقق من Wokwi</h2>
-<p>يتضمن المسار 49 درساً تغطي أنواع لوحات أردوينو، الحساسات، المحركات، والبرمجة بالتفصيل، مع فروض دورية (5 نقاط لكل سؤال) وفصل واضح بين نقط الدروس ونقط الفروض وقفل تسلسلي صارم.</p>
+<h2>حول الأكاديمية</h2>
+<p>تضم المنصة 49 درساً كاملاً في أنواع أردوينو، الحساسات، المحركات، والبرمجة بالتفصيل، مع فروض دورية (5 نقاط لكل سؤال)، فصل واضح بين نقط الدروس ونقط الفروض، فحص صارم لكود مشاريع Wokwi، وإرسال تلقائي لأسئلة التلاميذ عبر النظام.</p>
 </div>
 </section>
 </main>
 
-<footer>© أكاديمية الروبوتيك — 49 درساً بنظام تحقق صارم ونقاط مفصولة 🤖</footer>
+<footer>© أكاديمية الروبوتيك — 49 درساً كاملاً بنظام تحقق صارم ونقاط مفصولة 🤖</footer>
 
 <script>
-const TOTAL_LESSONS_TARGET = 49;
 const LESSON_QUIZ_PTS = 20;
 const LESSON_WOKWI_PTS = 30;
 const LESSON_COMPLETE_PTS = 50;
 const EXAM_PER_QUESTION_PTS = 5;
+const TEACHER_PASSCODE = "2222";
 
-const coreLessons = [
-  {cat:"boards",icon:"📘",title:"أردوينو (1): Arduino Uno R3 بالتفصيل",desc:"المتحكم ATmega328P، المنافذ الرقمية والتماثلية، وتحليل مشروع Wokwi.",theory:["تعتمد Arduino Uno R3 على ATmega328P بتردد 16 MHz وذاكرة Flash بحجم 32KB.","تضم 14 منفذاً رقمياً (6 منها PWM) و6 مداخل تماثلية A0–A5."],wokwiTask:"أنشئ مشروع Arduino Uno في Wokwi مع LED ومقاومة على المنفذ 13، ثم الصق رابط المشروع لتحليله.",codeDetail:"• const int pinLed = 13; يحدد المنفذ.\n• pinMode(pinLed, OUTPUT); يضبطه كإخراج.\n• digitalWrite يشغّل ويطفئ LED.",code:"const int pinLed = 13;\nvoid setup(){pinMode(pinLed,OUTPUT);}\nvoid loop(){digitalWrite(pinLed,HIGH);delay(500);digitalWrite(pinLed,LOW);delay(500);}",question:"كم عدد المداخل التماثلية في لوحة Arduino Uno R3؟",answers:["6 مداخل تماثلية (A0–A5)","مدخل واحد","20 مدخلاً"],correct:0},
-  {cat:"boards",icon:"🔹",title:"أردوينو (2): Arduino Nano بالتفصيل",desc:"التصميم المصغر، مداخل A6 وA7، وتحليل مشروع Wokwi.",theory:["Nano صغير مناسب للـ Breadboard ويمتلك 8 مداخل تماثلية (A0–A7).","A6 وA7 مداخل تماثلية فقط ولا تعمل كإخراج رقمي."],wokwiTask:"في Wokwi: صمّم دائرة قراءة تماثلية وطباعة عبر Serial، ثم الصق رابط المشروع لتحليله.",codeDetail:"• int rawVal = analogRead(A0); يقرأ قيمة بين 0 و1023.\n• Serial.println يطبع القيمة.",code:"void setup(){Serial.begin(9600);}\nvoid loop(){int rawVal=analogRead(A0);Serial.println(rawVal);delay(300);}",question:"ما الذي يميز مدخلي A6 وA7 في Nano؟",answers:["مداخل تماثلية فقط ولا تعمل كـ Digital Output","منافذ 220V","شاشة لمس"],correct:0},
-  {cat:"boards",icon:"🏛️",title:"أردوينو (3): Arduino Mega 2560 بالتفصيل",desc:"54 منفذاً رقمياً و4 منافذ Serial، وتحليل مشروع Wokwi.",theory:["Mega 2560 يضم 54 منفذاً رقمياً و16 مدخلاً تماثلياً و4 منافذ اتصال تسلسلي."],wokwiTask:"في Wokwi: جهّز مشروع Mega 2560 مع تهيئة الاتصال التسلسلي، ثم الصق رابط المشروع لتحليله.",codeDetail:"• Serial.begin(9600) وSerial1.begin(9600) يفتحان منافذ اتصال تسلسلي متعددة.",code:"void setup(){Serial.begin(9600);Serial1.begin(9600);Serial.println(\"Mega Ready\");}\nvoid loop(){}",question:"كم عدد منافذ Serial العتادية في Arduino Mega 2560؟",answers:["4 منافذ","منفذ واحد","صفر"],correct:0},
-  {cat:"boards",icon:"⌨️",title:"أردوينو (4): Arduino Leonardo بالتفصيل",desc:"اتصال USB المدمج ودعم Keyboard/Mouse، وتحليل مشروع Wokwi.",theory:["يعتمد على ATmega32U4 بواجهة USB مدمجة للعمل كـ Keyboard أو Mouse."],wokwiTask:"في Wokwi: أنشئ دائرة زر إدخال مرتبط بمنفذ رقمي، ثم الصق رابط المشروع لتحليله.",codeDetail:"• digitalRead(btnPin) يقرأ حالة الزر.\n• if تتحقق من الضغط.",code:"const int btnPin=2;void setup(){pinMode(btnPin,INPUT);Serial.begin(9600);}\nvoid loop(){if(digitalRead(btnPin)==HIGH){Serial.println(\"Pressed\");delay(250);}}",question:"ما الميزة الخاصة لمتحكم ATmega32U4 في Leonardo؟",answers:["اتصال USB مدمج لدعم لوحة المفاتيح والفأرة","تشغيل 380V","كاميرا مدمجة"],correct:0},
-  {cat:"boards",icon:"📶",title:"أردوينو (5): Arduino Micro و ESP32 بالتفصيل",desc:"مقارنة Micro وESP32 (جهد 3.3V وWi-Fi) وتحليل مشروع Wokwi.",theory:["ESP32 معالج سريع بـ Wi-Fi وBluetooth ويعمل بجهد منطقي 3.3V."],wokwiTask:"في Wokwi: ضع لوحة ESP32 أو Micro مع مؤشر LED، ثم الصق رابط المشروع لتحليله.",codeDetail:"• تهيئة المنفذ وتبديل الحالة داخل loop().",code:"const int pin=2;void setup(){pinMode(pin,OUTPUT);}\nvoid loop(){digitalWrite(pin,HIGH);delay(400);digitalWrite(pin,LOW);delay(400);}",question:"ما الجهد المنطقي الأساسي لمنافذ ESP32؟",answers:["3.3V","12V","100V"],correct:0},
-  {cat:"sensors",icon:"📏",title:"الحساسات (1): Ultrasonic HC-SR04 بالتفصيل",desc:"قياس المسافة بالموجات فوق الصوتية وتحليل TRIG وECHO في Wokwi.",theory:["نرسل نبضة 10µs على TRIG ونقيس زمن الصدى على ECHO ثم نحسب المسافة بالسم."],wokwiTask:"في Wokwi: أضف حساس Ultrasonic HC-SR04 ووصّل TRIG وECHO، ثم الصق رابط المشروع لتحليله.",codeDetail:"• pulseIn(echoPin, HIGH) يقيس زمن الصدى.\n• المسافة = (الزمن × 0.0343) / 2.",code:"const int trig=6,echo=5;void setup(){pinMode(trig,OUTPUT);pinMode(echo,INPUT);Serial.begin(9600);}\nvoid loop(){digitalWrite(trig,HIGH);delayMicroseconds(10);digitalWrite(trig,LOW);long d=pulseIn(echo,HIGH);Serial.println((d*0.0343)/2.0);delay(300);}",question:"لماذا نقسم على 2 عند حساب المسافة من زمن الصدى؟",answers:["لأن الموجة تقطع المسافة ذهاباً وإياباً","لتحويل الثواني إلى ساعات","لضبط الجهد"],correct:0},
-  {cat:"sensors",icon:"☀️",title:"الحساسات (2): حساس الضوء LDR بالتفصيل",desc:"مقسم الجهد مع LDR وقراءة الإضاءة وتحليل مشروع Wokwi.",theory:["تقل مقاومة LDR مع زيادة الضوء، ونستخدم مقاومة ثابتة لتشكيل مقسم جهد على A0."],wokwiTask:"في Wokwi: ركّب حساس LDR مع مقاومة ووصّله بـ A0، ثم الصق رابط المشروع لتحليله.",codeDetail:"• analogRead(A0) يقرأ مستوى الإضاءة.\n• if يحدد تشغيل أو إطفاء LED.",code:"void setup(){pinMode(13,OUTPUT);Serial.begin(9600);}\nvoid loop(){int v=analogRead(A0);digitalWrite(13,v<350?HIGH:LOW);delay(200);}",question:"ماذا يحدث لمقاومة LDR عندما يزداد الضوء؟",answers:["تقل مقاومتها","تزيد إلى مالانهاية","تنقطع"],correct:0},
-  {cat:"sensors",icon:"🌡️",title:"الحساسات (3): حساس الحرارة TMP36 و DHT22",desc:"حساب درجة الحرارة والرطوبة وتحليل مشروع Wokwi.",theory:["TMP36 تماثلي (10mV/°C مع إزاحة 0.5V)، وDHT22 رقمي يقيس الحرارة والرطوبة."],wokwiTask:"في Wokwi: أضف حساس TMP36 أو DHT22 ووصّله بشكل صحيح، ثم الصق رابط المشروع لتحليله.",codeDetail:"• تحويل القراءة إلى فولت ثم إلى درجة مئوية: (volt - 0.5) * 100.0.",code:"void setup(){Serial.begin(9600);}\nvoid loop(){int raw=analogRead(A0);float volt=raw*(5.0/1024.0);float tempC=(volt-0.5)*100.0;Serial.println(tempC);delay(1000);}",question:"ما المعادلة الصحيحة لحساب الحرارة المئوية من الجهد في TMP36؟",answers:["(voltage - 0.5) * 100.0","voltage + 100","voltage / 5.0"],correct:0},
-  {cat:"motors",icon:"⚙️",title:"المحركات (1): DC Motor و Servo Motor بالتفصيل",desc:"التحكم في السرعة والزوايا وتحليل مشروع Wokwi.",theory:["محرك DC يدور باستمرار ويتحكم في سرعته عبر PWM، ومحرك Servo يضبط زاوية محددة عبر Servo.h."],wokwiTask:"في Wokwi: أضف محرك Servo على المنفذ 9 مع توصيل VCC وGND، ثم الصق رابط المشروع لتحليله.",codeDetail:"• Servo.attach(9) يربط المحرك.\n• Servo.write(90) يوجهه إلى الزاوية 90 درجة.",code:"#include <Servo.h>\nServo s;void setup(){s.attach(9);s.write(90);}\nvoid loop(){}",question:"أي دالة توجه محرك Servo إلى زاوية محددة؟",answers:["s.write(angle);","s.stop();","analogRead(9);"],correct:0},
-  {cat:"coding",icon:"💻",title:"البرمجة (1): الشروط والحلقات و millis() بالتفصيل",desc:"شرح مفصل لـ if/else، for، وmillis() وتحليل مشروع Wokwi.",theory:["millis() يتيح توقيتاً غير مانع دون تجميد البرنامج مثل delay()."],wokwiTask:"في Wokwi: نفّذ دارة LED مع كود يعتمد على millis()، ثم الصق رابط المشروع لتحليله.",codeDetail:"• unsigned long now = millis(); يحسب الزمن المنقضي دون إيقاف التنفيذ.",code:"unsigned long prev=0;bool st=false;void setup(){pinMode(13,OUTPUT);}\nvoid loop(){if(millis()-prev>=1000){prev=millis();st=!st;digitalWrite(13,st);}}",question:"لماذا نفضل millis() على delay() في المشاريع التفاعلية؟",answers:["لأنه لا يجمّد المعالج ويسمح باستمرار المراقبة","لأنه يرفع الجهد","لأنه يحذف الكود"],correct:0}
+const lessons = [
+  {cat:"boards",icon:"📘",title:"أردوينو (1): Arduino Uno R3 بالتفصيل",desc:"المتحكم ATmega328P، المنافذ الرقمية والتماثلية، وفحص كود مشروع Wokwi.",theory:["تعتمد Arduino Uno R3 على ATmega328P بتردد 16 MHz وذاكرة Flash بحجم 32KB.","تضم 14 منفذاً رقمياً (6 منها PWM) و6 مداخل تماثلية A0–A5."],wokwiTask:"أنشئ مشروع Arduino Uno في Wokwi مع LED ومقاومة وكود برمجي خاص بك يضبط المنفذ ويبدل حالته في loop، ثم الصق الرابط والكود.",codeDetail:"• const int pinLed = 13; يحدد المنفذ.\n• pinMode(pinLed, OUTPUT); يضبطه كإخراج.\n• digitalWrite يشغّل ويطفئ LED.",code:"const int pinLed = 13;\nvoid setup(){pinMode(pinLed,OUTPUT);}\nvoid loop(){digitalWrite(pinLed,HIGH);delay(500);digitalWrite(pinLed,LOW);delay(500);}",question:"كم عدد المداخل التماثلية في لوحة Arduino Uno R3؟",answers:["6 مداخل تماثلية (A0–A5)","مدخل واحد","20 مدخلاً"],correct:0},
+  {cat:"boards",icon:"🔹",title:"أردوينو (2): Arduino Nano بالتفصيل",desc:"التصميم المصغر، مداخل A6 وA7، وفحص كود مشروع Wokwi.",theory:["Nano صغير مناسب للـ Breadboard ويمتلك 8 مداخل تماثلية (A0–A7).","A6 وA7 مداخل تماثلية فقط ولا تعمل كإخراج رقمي."],wokwiTask:"في Wokwi: صمّم دائرة قراءة تماثلية وطباعة عبر Serial، ثم الصق الرابط وكودك الخاص.",codeDetail:"• int rawVal = analogRead(A0); يقرأ قيمة بين 0 و1023.\n• Serial.println يطبع القيمة.",code:"void setup(){Serial.begin(9600);}\nvoid loop(){int rawVal=analogRead(A0);Serial.println(rawVal);delay(300);}",question:"ما الذي يميز مدخلي A6 وA7 في Nano؟",answers:["مداخل تماثلية فقط ولا تعمل كـ Digital Output","منافذ 220V","شاشة لمس"],correct:0},
+  {cat:"boards",icon:"🏛️",title:"أردوينو (3): Arduino Mega 2560 بالتفصيل",desc:"54 منفذاً رقمياً و4 منافذ Serial، وفحص كود مشروع Wokwi.",theory:["Mega 2560 يضم 54 منفذاً رقمياً و16 مدخلاً تماثلياً و4 منافذ اتصال تسلسلي."],wokwiTask:"في Wokwi: جهّز مشروع Mega 2560 مع تهيئة الاتصال التسلسلي، ثم الصق الرابط وكودك الخاص.",codeDetail:"• Serial.begin(9600) وSerial1.begin(9600) يفتحان منافذ اتصال تسلسلي متعددة.",code:"void setup(){Serial.begin(9600);Serial1.begin(9600);Serial.println(\"Mega Ready\");}\nvoid loop(){}",question:"كم عدد منافذ Serial العتادية في Arduino Mega 2560؟",answers:["4 منافذ","منفذ واحد","صفر"],correct:0},
+  {cat:"boards",icon:"⌨️",title:"أردوينو (4): Arduino Leonardo بالتفصيل",desc:"اتصال USB المدمج ودعم Keyboard/Mouse، وفحص كود مشروع Wokwi.",theory:["يعتمد على ATmega32U4 بواجهة USB مدمجة للعمل كـ Keyboard أو Mouse."],wokwiTask:"في Wokwi: أنشئ دائرة زر إدخال مرتبط بمنفذ رقمي، ثم الصق الرابط وكودك الخاص.",codeDetail:"• digitalRead(btnPin) يقرأ حالة الزر.\n• if تتحقق من الضغط.",code:"const int btnPin=2;void setup(){pinMode(btnPin,INPUT);Serial.begin(9600);}\nvoid loop(){if(digitalRead(btnPin)==HIGH){Serial.println(\"Pressed\");delay(250);}}",question:"ما الميزة الخاصة لمتحكم ATmega32U4 في Leonardo؟",answers:["اتصال USB مدمج لدعم لوحة المفاتيح والفأرة","تشغيل 380V","كاميرا مدمجة"],correct:0},
+  {cat:"boards",icon:"🧩",title:"أردوينو (5): Arduino Micro بالتفصيل",desc:"نسخة مصغرة بـ ATmega32U4 ومنافذ USB مباشرة.",theory:["Arduino Micro يجمع بين الحجم الصغير ودعم HID عبر USB مثل Leonardo."],wokwiTask:"في Wokwi: أنشئ دائرة تحكم بمؤشر ضوئي على منفذ رقمي، ثم الصق الرابط وكودك الخاص.",codeDetail:"• نضبط المنفذ كإخراج ونبدّل حالته دورياً.",code:"const int ledPin=9;void setup(){pinMode(ledPin,OUTPUT);}\nvoid loop(){digitalWrite(ledPin,HIGH);delay(350);digitalWrite(ledPin,LOW);delay(350);}",question:"بماذا يشترك Arduino Micro مع Arduino Leonardo؟",answers:["كلاهما يعتمد على ATmega32U4 ويدعم USB HID","كلاهما يعمل على 220V","كلاهما بدون ذاكرة"],correct:0},
+  {cat:"boards",icon:"⚡",title:"أردوينو (6): Arduino Due بالتفصيل",desc:"معالج ARM Cortex-M3 بـ 32-bit وجهد منطقي 3.3V.",theory:["يعمل Arduino Due بجهد منطقي 3.3V، لذا يجب الحذر من إدخال 5V مباشرة على منافذه."],wokwiTask:"في Wokwi: أنشئ مشروعاً يراعي حدود الجهد المنطقي ويعرض حالة التشغيل على Serial.",codeDetail:"• نبدأ Serial عند 115200 أو 9600 ونطبع رسالة الحالة.",code:"void setup(){Serial.begin(9600);Serial.println(\"3.3V Logic Board\");}\nvoid loop(){delay(1000);}",question:"لماذا يجب الانتباه عند توصيل حساسات 5V بلوحة Due؟",answers:["لأن منافذ Due تعمل بجهد منطقي 3.3V","لأنها تعمل بالبخار","لأنها لا تقبل الكود"],correct:0},
+  {cat:"boards",icon:"🛠️",title:"أردوينو (7): Arduino Pro Mini بالتفصيل",desc:"لوحة خفيفة بدون منفذ USB مدمج للمشاريع المدمجة.",theory:["تحتاج Pro Mini إلى محول USB-to-Serial خارجي لرفع الكود وتوفير طاقة مستقرة."],wokwiTask:"في Wokwi: صمّم دائرة إخراج رقمية مع زر تحكم وتحقق من عملها.",codeDetail:"• نقرأ الزر ونشغّل LED عند الضغط عليه.",code:"const int btn=3,led=10;void setup(){pinMode(btn,INPUT_PULLUP);pinMode(led,OUTPUT);}\nvoid loop(){digitalWrite(led,digitalRead(btn)==LOW);}",question:"ما الذي يحتاجه Pro Mini عادة لبرمجته عبر الحاسوب؟",answers:["محول USB-to-Serial خارجي","بطارية سيارة فقط","شاشة HDMI"],correct:0},
+  {cat:"boards",icon:"📶",title:"أردوينو (8): بطاقة ESP32 بالتفصيل",desc:"معالج ثنائي النواة بـ Wi-Fi وBluetooth وجهد 3.3V.",theory:["ESP32 مناسب لإنترنت الأشياء (IoT) ويدعم Wi-Fi وBluetooth ومنافذ PWM وADC."],wokwiTask:"في Wokwi: اختر لوحة ESP32 ووصّل LED على منفذ إخراج، ثم الصق الرابط وكودك الخاص.",codeDetail:"• نحدد منفذ LED ونشغله ونطفئه داخل loop().",code:"const int espLed=2;void setup(){pinMode(espLed,OUTPUT);}\nvoid loop(){digitalWrite(espLed,HIGH);delay(500);digitalWrite(espLed,LOW);delay(500);}",question:"ما الجهد المنطقي الأساسي لمنافذ ESP32؟",answers:["3.3V","12V","100V"],correct:0},
+  {cat:"sensors",icon:"📏",title:"الحساسات (1): Ultrasonic HC-SR04 بالتفصيل",desc:"قياس المسافة بالموجات فوق الصوتية وفحص TRIG وECHO في Wokwi.",theory:["نرسل نبضة 10µs على TRIG ونقيس زمن الصدى على ECHO ثم نحسب المسافة بالسم."],wokwiTask:"في Wokwi: أضف حساس Ultrasonic HC-SR04 ووصّل TRIG وECHO، ثم الصق الرابط وكودك الخاص.",codeDetail:"• pulseIn(echoPin, HIGH) يقيس زمن الصدى.\n• المسافة = (الزمن × 0.0343) / 2.",code:"const int trig=6,echo=5;void setup(){pinMode(trig,OUTPUT);pinMode(echo,INPUT);Serial.begin(9600);}\nvoid loop(){digitalWrite(trig,HIGH);delayMicroseconds(10);digitalWrite(trig,LOW);long d=pulseIn(echo,HIGH);Serial.println((d*0.0343)/2.0);delay(300);}",question:"لماذا نقسم على 2 عند حساب المسافة من زمن الصدى؟",answers:["لأن الموجة تقطع المسافة ذهاباً وإياباً","لتحويل الثواني إلى ساعات","لضبط الجهد"],correct:0},
+  {cat:"sensors",icon:"☀️",title:"الحساسات (2): حساس الضوء LDR بالتفصيل",desc:"مقسم الجهد مع LDR وقراءة الإضاءة وفحص كود مشروع Wokwi.",theory:["تقل مقاومة LDR مع زيادة الضوء، ونستخدم مقاومة ثابتة لتشكيل مقسم جهد على A0."],wokwiTask:"في Wokwi: ركّب حساس LDR مع مقاومة ووصّله بـ A0، ثم الصق الرابط وكودك الخاص.",codeDetail:"• analogRead(A0) يقرأ مستوى الإضاءة.\n• if يحدد تشغيل أو إطفاء LED.",code:"void setup(){pinMode(13,OUTPUT);Serial.begin(9600);}\nvoid loop(){int v=analogRead(A0);digitalWrite(13,v<350?HIGH:LOW);delay(200);}",question:"ماذا يحدث لمقاومة LDR عندما يزداد الضوء؟",answers:["تقل مقاومتها","تزيد إلى مالانهاية","تنقطع"],correct:0},
+  {cat:"sensors",icon:"🌡️",title:"الحساسات (3): حساس الحرارة TMP36 بالتفصيل",desc:"حساب الجهد ودرجة الحرارة المئوية من المنفذ التماثلي.",theory:["يخرج TMP36 جهداً يتناسب مع الحرارة بمعدل 10mV لكل درجة مئوية مع إزاحة 0.5V."],wokwiTask:"في Wokwi: أضف حساس TMP36 ووصّل VCC وGND وVout إلى A0، ثم الصق الرابط وكودك الخاص.",codeDetail:"• نحول القراءة (0-1023) إلى فولت ثم نطبق (volt - 0.5) * 100.0.",code:"void setup(){Serial.begin(9600);}\nvoid loop(){int raw=analogRead(A0);float volt=raw*(5.0/1024.0);float tempC=(volt-0.5)*100.0;Serial.println(tempC);delay(1000);}",question:"ما المعادلة الصحيحة لحساب الحرارة المئوية من الجهد في TMP36؟",answers:["(voltage - 0.5) * 100.0","voltage + 100","voltage / 5.0"],correct:0},
+  {cat:"sensors",icon:"💧",title:"الحساسات (4): حساس الحرارة والرطوبة DHT22",desc:"قراءة الحرارة والرطوبة عبر إشارة رقمية متسلسلة.",theory:["يوفر DHT22 قراءات رقمية للحرارة والرطوبة النسبية بدقة أعلى من DHT11."],wokwiTask:"في Wokwi: أضف حساس DHT22 ووصّل منفذ البيانات بمقاومة سحب مناسبة، ثم الصق الرابط وكودك الخاص.",codeDetail:"• نستخدم مكتبة DHT لقراءة الرطوبة ودرجة الحرارة.",code:"#include <DHT.h>\n#define DHTPIN 2\n#define DHTTYPE DHT22\nDHT dht(DHTPIN,DHTTYPE);\nvoid setup(){Serial.begin(9600);dht.begin();}\nvoid loop(){float h=dht.readHumidity();float t=dht.readTemperature();Serial.print(t);Serial.print(\" C | \");Serial.println(h);delay(2000);}",question:"ماذا يقيس حساس DHT22؟",answers:["درجة الحرارة والرطوبة النسبية","الضغط الجوي فقط","السرعة الزاوية"],correct:0},
+  {cat:"sensors",icon:"🚶",title:"الحساسات (5): حساس الحركة PIR بالتفصيل",desc:"اكتشاف حركة الأجسام ذات الأشعة تحت الحمراء الحرارية.",theory:["يُخرج PIR إشارة HIGH عند رصد تغير حراري ناتج عن حركة جسم."],wokwiTask:"في Wokwi: أضف حساس PIR ووصّل مخرجه بمنفذ رقمي مع LED، ثم الصق الرابط وكودك الخاص.",codeDetail:"• digitalRead يكتشف حالة HIGH عند رصد الحركة.",code:"const int pir=4,led=13;void setup(){pinMode(pir,INPUT);pinMode(led,OUTPUT);}\nvoid loop(){digitalWrite(led,digitalRead(pir)==HIGH);}",question:"ماذا يمثل خرج PIR عندما يلتقط حركة؟",answers:["إشارة رقمية HIGH","موجة صوتية","تيار متناوب 220V"],correct:0},
+  {cat:"sensors",icon:"🛣️",title:"الحساسات (6): حساس تتبع الخط IR Line بالتفصيل",desc:"التمييز بين الأسطح الفاتحة والداكنة للروبوتات المتتبعة للخط.",theory:["يعكس السطح الفاتح الأشعة تحت الحمراء أكثر من السطح الداكن الذي يمتصها."],wokwiTask:"في Wokwi: أضف حساس IR واطبع قراءته في Serial Monitor، ثم الصق الرابط وكودك الخاص.",codeDetail:"• نقرأ حالة الحساس ونطبع اتجاه الخط.",code:"const int irPin=7;void setup(){pinMode(irPin,INPUT);Serial.begin(9600);}\nvoid loop(){Serial.println(digitalRead(irPin));delay(200);}",question:"ما التطبيق الأشهر لحساس IR Line في الروبوتات؟",answers:["روبوت تتبع الخط (Line Follower)","قياس عمق البحر","قراءة البصمة"],correct:0},
+  {cat:"sensors",icon:"🔥",title:"الحساسات (7): حساس الغاز MQ-2 بالتفصيل",desc:"استشعار الغازات القابلة للاشتعال والدخان.",theory:["يحتاج سخان MQ-2 إلى زمن إحماء لتثبيت القراءة التماثلية أو الرقمية."],wokwiTask:"في Wokwi: أضف حساس MQ-2 ووصّل مخرجه التماثلي بـ A0، ثم الصق الرابط وكودك الخاص.",codeDetail:"• نقرأ مستوى الغاز عبر analogRead وننبه عند تجاوز العتبة.",code:"void setup(){Serial.begin(9600);pinMode(8,OUTPUT);}\nvoid loop(){int gas=analogRead(A0);digitalWrite(8,gas>400);Serial.println(gas);delay(500);}",question:"لماذا يُنصح بمنح حساس MQ-2 وقتاً للإحماء؟",answers:["لاستقرار المقاومة الداخلية وسخان الحساس","لتغيير لون العلبة","لتقليل عدد المنافذ"],correct:0},
+  {cat:"sensors",icon:"🌱",title:"الحساسات (8): حساس رطوبة التربة Soil Moisture",desc:"قياس رطوبة التربة للري الذكي.",theory:["تتغير التوصيلية الكهربائية بين قطبي الحساس حسب نسبة الرطوبة في التربة."],wokwiTask:"في Wokwi: صمّم دائرة قراءة رطوبة مع عتبة تشغيل مضخة/مؤشر، ثم الصق الرابط وكودك الخاص.",codeDetail:"• نقرأ القيمة ونشغّل المؤشر عندما تكون التربة جافة.",code:"void setup(){Serial.begin(9600);pinMode(12,OUTPUT);}\nvoid loop(){int moist=analogRead(A1);digitalWrite(12,moist>650);Serial.println(moist);delay(500);}",question:"أين يُستخدم حساس رطوبة التربة عملياً؟",answers:["في أنظمة الري الذكية للنباتات","في قياس سرعة الرياح","في التحكم عن بعد"],correct:0},
+  {cat:"sensors",icon:"🧭",title:"الحساسات (9): حساس الميل والحركة MPU6050 بالتفصيل",desc:"مقياس التسارع والجيروسكوب عبر بروتوكول I2C.",theory:["يجمع MPU6050 بين Accelerometer وGyroscope ويتواصل عبر SDA وSCL."],wokwiTask:"في Wokwi: أضف حساس MPU6050 ووصّل SDA وSCL بمنافذ I2C الصحيحة، ثم الصق الرابط وكودك الخاص.",codeDetail:"• نبدأ Wire.begin() للتواصل عبر I2C.",code:"#include <Wire.h>\nvoid setup(){Wire.begin();Serial.begin(9600);Serial.println(\"MPU6050 I2C Ready\");}\nvoid loop(){delay(500);}",question:"أي بروتوكول يعتمد عليه MPU6050 عادة؟",answers:["I2C (SDA و SCL)","HDMI","RS-232 فقط"],correct:0},
+  {cat:"sensors",icon:"🚨",title:"الحساسات (10): حساس اللهب Flame Sensor بالتفصيل",desc:"كشف لهب النار أو الأشعة المنبعثة من اللهب.",theory:["يستجيب حساس اللهب للأطوال الموجية الناتجة عن اللهب لتفعيل إنذار مبكر."],wokwiTask:"في Wokwi: أنشئ دائرة إنذار مرتبطة بحساس اللهب مع صافرة أو LED، ثم الصق الرابط وكودك الخاص.",codeDetail:"• نتحقق من إشارة الحساس ونفعّل الإنذار.",code:"const int flamePin=2,alarmPin=11;void setup(){pinMode(flamePin,INPUT);pinMode(alarmPin,OUTPUT);}\nvoid loop(){digitalWrite(alarmPin,digitalRead(flamePin)==LOW);}",question:"ما الهدف الأساسي من حساس اللهب؟",answers:["اكتشاف وجود لهب وإطلاق إنذار مبكر","قياس ضغط الإطارات","تخزين البيانات"],correct:0},
+  {cat:"sensors",icon:"🎤",title:"الحساسات (11): حساس الصوت Sound/Mic بالتفصيل",desc:"التقاط الأصوات والتصفيق لتشغيل أو تبديل الأحمال.",theory:["يحول الميكروفون الموجات الصوتية إلى إشارة كهربائية صغيرة يمكن قراءتها أو تحويلها لعتبة رقمية."],wokwiTask:"في Wokwi: أضف حساس صوت ووصّله بمنفذ قراءة مع تبديل حالة LED، ثم الصق الرابط وكودك الخاص.",codeDetail:"• نبدّل حالة LED عند التقاط صوت قوي.",code:"const int micPin=3,ledPin=13;bool st=false;void setup(){pinMode(micPin,INPUT);pinMode(ledPin,OUTPUT);}\nvoid loop(){if(digitalRead(micPin)==HIGH){st=!st;digitalWrite(ledPin,st);delay(250);}}",question:"كيف يمكن استخدام حساس الصوت في مشروع منزلي؟",answers:["تشغيل أو إطفاء إضاءة بالتصفيق","قياس درجة حرارة الماء","تحديد الإحداثيات الجغرافية"],correct:0},
+  {cat:"sensors",icon:"🌊",title:"الحساسات (12): حساس مستوى الماء والمطر بالتفصيل",desc:"استشعار وجود الماء أو ارتفاع منسوبه في الخزانات.",theory:["تزداد التوصيلية على مسارات الحساس المتوازية كلما زاد التلامس مع الماء."],wokwiTask:"في Wokwi: أضف حساس مستوى ماء/مطر واطبع القراءة في Serial Monitor، ثم الصق الرابط وكودك الخاص.",codeDetail:"• نقرأ مستوى الماء ونطبع تنبيهاً عند ارتفاعه.",code:"void setup(){Serial.begin(9600);}\nvoid loop(){int lvl=analogRead(A2);Serial.print(\"Level: \");Serial.println(lvl);delay(500);}",question:"أين يفيد حساس مستوى الماء والمطر؟",answers:["مراقبة خزانات المياه أو رصد الأمطار","توليد إشارات Wi-Fi","ضبط زاوية المؤازر"],correct:0},
+  {cat:"motors",icon:"⚙️",title:"المحركات (1): محرك DC Motor بالتفصيل",desc:"الدوران المستمر والتحكم في السرعة عبر PWM.",theory:["يحتاج محرك DC غالباً إلى دائرة قدرة مثل L298N أو ترانزستور لأن منفذ الأردوينو لا يزوّده بتيار عالٍ مباشرة."],wokwiTask:"في Wokwi: صمّم دائرة تحكم بمحرك DC عبر PWM واطبع مستوى السرعة، ثم الصق الرابط وكودك الخاص.",codeDetail:"• analogWrite(pwmPin, speedVal) يتحكم في متوسط الجهد والسرعة.",code:"const int pwmPin=9;void setup(){pinMode(pwmPin,OUTPUT);}\nvoid loop(){analogWrite(pwmPin,180);delay(1000);analogWrite(pwmPin,90);delay(1000);}",question:"لماذا لا نغذّي محرك DC كبيراً مباشرة من منفذ Arduino الرقمي؟",answers:["لأن التيار المطلوب قد يتجاوز قدرة المنفذ ويضر اللوحة","لأن المحرك لا يقبل الكهرباء","لأن الكود يتوقف"],correct:0},
+  {cat:"motors",icon:"📐",title:"المحركات (2): Servo Motor بالتفصيل",desc:"التحكم الدقيق في الزوايا عبر مكتبة Servo.h.",theory:["يستخدم محرك Servo إشارة تحكم لتوجيه الذراع إلى زاوية محددة بدقة."],wokwiTask:"في Wokwi: أضف محرك Servo على المنفذ 9 مع توصيل VCC وGND، ثم الصق الرابط وكودك الخاص.",codeDetail:"• Servo.attach(9) يربط المحرك.\n• Servo.write(angle) يوجهه إلى الزاوية المطلوبة.",code:"#include <Servo.h>\nServo s;void setup(){s.attach(9);}\nvoid loop(){s.write(0);delay(800);s.write(90);delay(800);s.write(180);delay(800);}",question:"أي دالة توجه محرك Servo إلى زاوية محددة؟",answers:["s.write(angle);","s.stop();","analogRead(9);"],correct:0},
+  {cat:"motors",icon:"👣",title:"المحركات (3): Stepper Motor بالتفصيل",desc:"الحركة بالخطوات الدقيقة وتحديد عدد الخطوات والاتجاه.",theory:["يتحرك محرك الخطوة بخطوات منفصلة وثابتة مما يجعله مناسباً لتحديد المواضع الدقيقة."],wokwiTask:"في Wokwi: أضف محرك Stepper أو مشغله واختبر حركة الخطوات، ثم الصق الرابط وكودك الخاص.",codeDetail:"• نستخدم مكتبة Stepper لتحديد خطوات المحرك وسرعته.",code:"#include <Stepper.h>\nconst int stepsPerRev=200;\nStepper myStepper(stepsPerRev,8,9,10,11);\nvoid setup(){myStepper.setSpeed(60);}\nvoid loop(){myStepper.step(stepsPerRev);delay(500);}",question:"ما الذي يميز Stepper Motor في التطبيقات الهندسية؟",answers:["قدرته على الحركة بخطوات محددة ودقيقة","عمله بالبطاريات الشمسية فقط","عدم حاجته لأي أسلاك"],correct:0},
+  {cat:"motors",icon:"🚁",title:"المحركات (4): BLDC Motor و ESC بالتفصيل",desc:"المحركات عديمة الفرش وعلاقتها بمتحكم السرعة الإلكتروني ESC.",theory:["تعتمد محركات BLDC على تبديل إلكتروني للأطوار وتُقاد غالباً عبر إشارة PWM من ESC."],wokwiTask:"في Wokwi: أنشئ نموذج إشارة تحكم PWM للمحرك واطبع قيمة النبضة، ثم الصق الرابط وكودك الخاص.",codeDetail:"• نولّد إشارة تحكم دورية ونطبع قيمتها.",code:"const int escPin=10;void setup(){pinMode(escPin,OUTPUT);Serial.begin(9600);}\nvoid loop(){analogWrite(escPin,128);Serial.println(\"PWM 128\");delay(500);}",question:"ما دور متحكم السرعة ESC مع محرك BLDC؟",answers:["تنظيم إشارات الأطوار والسرعة للمحرك عديم الفرش","قياس درجة حرارة الغرفة","عرض الصور"],correct:0},
+  {cat:"motors",icon:"🔌",title:"المحركات (5): Relay Module بالتفصيل",desc:"عزل الدوائر والتحكم في الأحمال المنفصلة بأمان.",theory:["يعمل الريليه كمفتاح كهربائي معزول يتيح للوحة منخفضة الجهد التحكم في دائرة أخرى."],wokwiTask:"في Wokwi: أضف وحدة Relay ووصّل IN بمنفذ رقمي، ثم الصق الرابط وكودك الخاص.",codeDetail:"• نفعل أو نعطل الريليه بناءً على شرط منطقي.",code:"const int relayPin=7;void setup(){pinMode(relayPin,OUTPUT);}\nvoid loop(){digitalWrite(relayPin,HIGH);delay(1500);digitalWrite(relayPin,LOW);delay(1500);}",question:"ما الفائدة الأساسية لاستخدام Relay Module؟",answers:["التحكم في دائرة حمل مع عزل كهربائي بين التحكم والحمل","زيادة سعة الذاكرة","قراءة الأشعة تحت الحمراء"],correct:0},
+  {cat:"motors",icon:"🔔",title:"المحركات (6): Buzzer / Piezo بالتفصيل",desc:"توليد النغمات والتنبيهات الصوتية عبر tone() وnoTone().",theory:["تولّد دالة tone() إشارة موجية بتردد محدد لإصدار نغمة صوتية على منفذ يدعم ذلك."],wokwiTask:"في Wokwi: أضف Buzzer على منفذ رقمي وولّد نغمة تنبيه، ثم الصق الرابط وكودك الخاص.",codeDetail:"• tone(pin, freq) يولّد نغمة وnoTone(pin) يوقفها.",code:"const int buz=8;void setup(){pinMode(buz,OUTPUT);}\nvoid loop(){tone(buz,1000);delay(300);noTone(buz);delay(700);}",question:"أي دالة تُستخدم لإصدار نغمة صوتية بتردد معين على Buzzer؟",answers:["tone(pin, frequency);","digitalRead(pin);","delayMicroseconds(pin);"],correct:0},
+  {cat:"coding",icon:"🧱",title:"البرمجة (1): هيكلة setup و loop بالتفصيل",desc:"دورة حياة برنامج الأردوينو وكيفية تنظيم التهيئة والتنفيذ المستمر.",theory:["تُنفذ setup() مرة واحدة عند الإقلاع، بينما تتكرر loop() باستمرار طوال فترة التشغيل."],wokwiTask:"في Wokwi: اكتب برنامجاً يطبع رسالة بداية في setup ويعدّ في loop، ثم الصق الرابط وكودك الخاص.",codeDetail:"• setup() للتهيئة مرة واحدة.\n• loop() للتشغيل المتكرر المستمر.",code:"int counter=0;void setup(){Serial.begin(9600);Serial.println(\"Start\");}\nvoid loop(){counter++;Serial.println(counter);delay(500);}",question:"كم مرة تُنفذ دالة setup() في دورة تشغيل واحدة؟",answers:["مرة واحدة عند التشغيل أو إعادة الضبط","بشكل لانهائي كل ملي ثانية","مرة واحدة بعد إطفاء الطاقة"],correct:0},
+  {cat:"coding",icon:"📦",title:"البرمجة (2): المتغيرات والثوابت والأنواع بالتفصيل",desc:"الفرق بين int وfloat وbool وString وconst واستهلاك الذاكرة.",theory:["اختيار النوع المناسب يحفظ ذاكرة SRAM المحدودة في متحكمات الأردوينو."],wokwiTask:"في Wokwi: عرّف متغيرات وثوابت مختلفة واطبع قيمها في Serial Monitor، ثم الصق الرابط وكودك الخاص.",codeDetail:"• const يمنع تعديل القيمة الثابتة.\n• float يحفظ الأعداد العشرية.",code:"const int maxVal=100;float ratio=0.75;bool active=true;void setup(){Serial.begin(9600);Serial.println(maxVal);Serial.println(ratio);Serial.println(active);}\nvoid loop(){}",question:"ما فائدة استخدام الكلمة المفتاحية const؟",answers:["تعريف قيمة ثابتة لا تتغير أثناء تنفيذ البرنامج","حذف المتغيرات تلقائياً","رفع تردد المعالج"],correct:0},
+  {cat:"coding",icon:"🔀",title:"البرمجة (3): الجمل الشرطية if / else if / else بالتفصيل",desc:"اتخاذ القرارات البرمجية بناءً على شروط وقراءات الحساسات.",theory:["تُنفذ الجملة الشرطية الفرع المطابق للشرط الصحيح فقط."],wokwiTask:"في Wokwi: اكتب شرطاً متعدد الفروع يغير حالة LED حسب القراءة، ثم الصق الرابط وكودك الخاص.",codeDetail:"• نختبر الشروط بالترتيب من الأعلى إلى الأسفل.",code:"void setup(){Serial.begin(9600);}\nvoid loop(){int x=analogRead(A0);if(x<300)Serial.println(\"Low\");else if(x<700)Serial.println(\"Medium\");else Serial.println(\"High\");delay(400);}",question:"متى يُنفذ فرع else في بنية if / else if / else؟",answers:["عندما تكون جميع الشروط السابقة غير متحققة","قبل التحقق من if","في كل دورة دون شروط"],correct:0},
+  {cat:"coding",icon:"⚖️",title:"البرمجة (4): العوامل المنطقية والمقارنة بالتفصيل",desc:"الفرق بين = و== واستخدام && و|| و! في الشروط المركبة.",theory:["تتحقق && عندما يكون الطرفان صحيحين، وتتحقق || إذا كان أحد الطرفين صحيحاً على الأقل."],wokwiTask:"في Wokwi: استخدم شرطاً يجمع بين حالتين عبر && واطبع النتيجة، ثم الصق الرابط وكودك الخاص.",codeDetail:"• == للمقارنة و= للإسناد.\n• && تتطلب تحقق الشرطين معاً.",code:"void setup(){Serial.begin(9600);int a=15,b=20;if(a>10 && b>=20){Serial.println(\"Both True\");}}\nvoid loop(){}",question:"ما الفرق الصحيح بين = و == في لغة C/C++ الخاصة بالأردوينو؟",answers:["= لإسناد قيمة و == للمقارنة بين قيمتين","هما بنفس الوظيفة تماماً","== يحذف المتغير"],correct:0},
+  {cat:"coding",icon:"🔁",title:"البرمجة (5): حلقة التكرار for بالتفصيل",desc:"التكرار بعدد خطوات معلوم للتحكم في مصفوفة LED أو الحلقات المنظمة.",theory:["تتكوّن حلقة for من: التهيئة، شرط الاستمرار، وتحديث العداد."],wokwiTask:"في Wokwi: استخدم حلقة for لتكرار وميض أو طباعة أرقام، ثم الصق الرابط وكودك الخاص.",codeDetail:"• for (int i=0; i<5; i++) يكرر الكتلة 5 مرات.",code:"void setup(){Serial.begin(9600);for(int i=1;i<=5;i++){Serial.print(\"Step \");Serial.println(i);}}\nvoid loop(){}",question:"كم مرة تتكرر حلقة for (int i = 0; i < 4; i++)؟",answers:["4 مرات (0 و1 و2 و3)","3 مرات فقط","مرة واحدة"],correct:0},
+  {cat:"coding",icon:"🔄",title:"البرمجة (6): حلقات while و do-while بالتفصيل",desc:"التكرار المشروط ومتى يختلف do-while عن while.",theory:["تنفذ do-while جسم الحلقة مرة واحدة على الأقل قبل فحص الشرط لأول مرة."],wokwiTask:"في Wokwi: نفّذ حلقة while أو do-while واطبع تقدم العداد، ثم الصق الرابط وكودك الخاص.",codeDetail:"• يفحص while الشرط قبل كل دورة.",code:"void setup(){Serial.begin(9600);int n=0;while(n<3){Serial.println(n);n++;}}\nvoid loop(){}",question:"ما الذي يميز do-while عن while؟",answers:["تنفيذ جسم الحلقة مرة واحدة على الأقل قبل اختبار الشرط","عدم الحاجة لأي شرط","إيقاف البرنامج نهائياً"],correct:0},
+  {cat:"coding",icon:"📚",title:"البرمجة (7): المصفوفات Arrays بالتفصيل",desc:"تخزين مجموعة قيم أو منافذ في متغير واحد والوصول إليها بالفهرس.",theory:["يبدأ فهرس المصفوفة في C/C++ من الصفر (index 0) حتى الطول ناقص واحد."],wokwiTask:"في Wokwi: عرّف مصفوفة منافذ أو قيم واطبع عناصرها بحلقة، ثم الصق الرابط وكودك الخاص.",codeDetail:"• عناصر المصفوفة تبدأ من الفهرس 0.",code:"int pins[3]={11,12,13};void setup(){Serial.begin(9600);for(int i=0;i<3;i++){pinMode(pins[i],OUTPUT);Serial.println(pins[i]);}}\nvoid loop(){}",question:"ما فهرس العنصر الأول في مصفوفة int arr[5]؟",answers:["0","1","5"],correct:0},
+  {cat:"coding",icon:"🧩",title:"البرمجة (8): الدوال Functions وتقسيم الكود",desc:"كتابة دوال قابلة لإعادة الاستخدام مع معاملات وقيم مُعادة.",theory:["تقسيم الكود إلى دوال واضحة يسهل قراءته وصيانته واختباره."],wokwiTask:"في Wokwi: أنشئ دالة مخصصة تعيد قيمة أو تنفذ مهمة واستدعِها، ثم الصق الرابط وكودك الخاص.",codeDetail:"• نفصل المنطق في دالة مستقلة مثل computeDouble().",code:"int computeDouble(int v){return v*2;}\nvoid setup(){Serial.begin(9600);Serial.println(computeDouble(12));}\nvoid loop(){}",question:"ما الفائدة الرئيسية لتقسيم البرنامج إلى دوال Functions؟",answers:["تنظيم الكود وتقليل التكرار وتسهيل الصيانة","زيادة حجم الأسلاك","تعطيل loop()"],correct:0},
+  {cat:"coding",icon:"🎛️",title:"البرمجة (9): بنية switch / case بالتفصيل",desc:"التبديل بين حالات متعددة واضحة مع break.",theory:["تُستخدم switch/case عندما نختبر قيمة عددية أو محرفية مقابل حالات محددة."],wokwiTask:"في Wokwi: اكتب بنية switch/case مع break لكل حالة، ثم الصق الرابط وكودك الخاص.",codeDetail:"• break يمنع السقوط إلى الحالة التالية دون قصد.",code:"void setup(){Serial.begin(9600);int mode=2;switch(mode){case 1:Serial.println(\"M1\");break;case 2:Serial.println(\"M2\");break;default:Serial.println(\"Other\");break;}}\nvoid loop(){}",question:"لماذا نكتب break داخل كل case في بنية switch؟",answers:["للخروج من الحالة الحالية وعدم متابعة الحالات التالية تلقائياً","لتعريف متغير جديد","لإعادة تشغيل اللوحة"],correct:0},
+  {cat:"coding",icon:"⏱️",title:"البرمجة (10): التوقيت غير المانع بـ millis() بالتفصيل",desc:"العمل المتوازي بدون تجميد البرنامج كما يفعل delay().",theory:["يُرجع millis() عدد الميلي ثواني منذ بدء تشغيل اللوحة وهو من نوع unsigned long."],wokwiTask:"في Wokwi: نفّذ مؤقتاً يعتمد على millis() دون استخدام delay() الطويل، ثم الصق الرابط وكودك الخاص.",codeDetail:"• unsigned long يمنع مشاكل التفاف العداد عند طرح الأزمنة.",code:"unsigned long lastT=0;bool s=false;void setup(){pinMode(13,OUTPUT);}\nvoid loop(){if(millis()-lastT>=500){lastT=millis();s=!s;digitalWrite(13,s);}}",question:"لماذا نفضل millis() على delay() في المشاريع التفاعلية؟",answers:["لأنه لا يجمّد المعالج ويسمح باستمرار المراقبة","لأنه يرفع الجهد","لأنه يحذف الكود"],correct:0},
+  {cat:"coding",icon:"🎛️",title:"البرمجة (11): إشارات PWM و analogWrite بالتفصيل",desc:"تعديل عرض النبضة للتحكم في سطوع LED وسرعة المحركات.",theory:["تولّد analogWrite إشارة PWM على المنافذ الداعمة بقيم من 0 إلى 255 على Uno."],wokwiTask:"في Wokwi: استخدم analogWrite على منفذ PWM واختبر تغير القيمة، ثم الصق الرابط وكودك الخاص.",codeDetail:"• القيمة 0 تعني إيقافاً والقيمة 255 تعني أقصى نبضة على Uno.",code:"const int pwm=9;void setup(){pinMode(pwm,OUTPUT);}\nvoid loop(){for(int v=0;v<=255;v+=51){analogWrite(pwm,v);delay(300);}}",question:"ما مدى القيم القياسي لدالة analogWrite في Arduino Uno؟",answers:["من 0 إلى 255","من 0 إلى 1023","من 1 إلى 10"],correct:0},
+  {cat:"coding",icon:"📊",title:"البرمجة (12): تحويل النطاقات بدالة map() بالتفصيل",desc:"تحويل القراءة التماثلية من 0..1023 إلى مجال آخر مثل 0..180 أو 0..255.",theory:["تقوم map(x, in_min, in_max, out_min, out_max) بنسبة وتناسب خطي بين مجالين."],wokwiTask:"في Wokwi: حوّل قراءة تماثلية باستخدام map() واطبع النتيجة، ثم الصق الرابط وكودك الخاص.",codeDetail:"• نحول مجال 0-1023 إلى مجال 0-180.",code:"void setup(){Serial.begin(9600);}\nvoid loop(){int raw=analogRead(A0);int deg=map(raw,0,1023,0,180);Serial.println(deg);delay(300);}",question:"ماذا تفعل الدالة map(val, 0, 1023, 0, 255)؟",answers:["تحوّل قيمة من نطاق 0..1023 إلى نطاق مكافئ 0..255","تحذف قيمة المتغير","تطفيء المنفذ التسلسلي"],correct:0},
+  {cat:"coding",icon:"🧹",title:"البرمجة (13): تصفية القراءات وتقليل الضوضاء",desc:"حساب المتوسط المتحرك لتثبيت قراءات الحساسات المتذبذبة.",theory:["أخذ متوسط عدة قراءات يقلل من التشويش العشوائي في الإشارات التماثلية."],wokwiTask:"في Wokwi: احسب متوسط قراءات متعددة لحساس واطبعه، ثم الصق الرابط وكودك الخاص.",codeDetail:"• نجمع عدة قراءات ثم نقسم على عددها.",code:"void setup(){Serial.begin(9600);}\nvoid loop(){long sum=0;for(int i=0;i<10;i++){sum+=analogRead(A0);}Serial.println(sum/10.0);delay(400);}",question:"لماذا نستخدم متوسط عدة قراءات للحساسات؟",answers:["لتقليل تأثير الضوضاء والتذبذب العشوائي","لزيادة طول الكابل","لتعطيل الذاكرة"],correct:0},
+  {cat:"coding",icon:"🔘",title:"البرمجة (14): مقاومات السحب INPUT_PULLUP و Debounce",desc:"تثبيت حالة الأزرار ومنع الارتداد الميكانيكي السريع.",theory:["تفعّل INPUT_PULLUP مقاومة سحب داخلية للأعلى بحيث تكون الحالة الطبيعية HIGH وتصبح LOW عند الضغط."],wokwiTask:"في Wokwi: أضف زر ضغط بـ INPUT_PULLUP وتحقق من قراءته، ثم الصق الرابط وكودك الخاص.",codeDetail:"• عند استخدام INPUT_PULLUP يكون الضغط غالباً LOW.",code:"const int btn=2;void setup(){pinMode(btn,INPUT_PULLUP);Serial.begin(9600);}\nvoid loop(){if(digitalRead(btn)==LOW){Serial.println(\"Button LOW\");delay(200);}}",question:"ما حالة المنفذ الطبيعي عند استخدام INPUT_PULLUP دون ضغط الزر؟",answers:["HIGH","0 فولت دائماً بدون تفاعل","منفذ إخراج 12V"],correct:0},
+  {cat:"coding",icon:"🔄",title:"البرمجة (15): آلة الحالات State Machine بالتفصيل",desc:"إدارة أوضاع النظام بوضوح مثل: انتظار، تشغيل، إنذار، توقف.",theory:["تقسيم سلوك النظام إلى حالات واضحة يمنع تداخل الشروط المعقدة."],wokwiTask:"في Wokwi: صمّم برنامجاً يتنقل بين حالتين أو أكثر واطبع الحالة الحالية، ثم الصق الرابط وكودك الخاص.",codeDetail:"• متغير state يحدد الحالة النشطة حالياً.",code:"int state=0;void setup(){Serial.begin(9600);}\nvoid loop(){state=(state+1)%3;Serial.print(\"State: \");Serial.println(state);delay(800);}",question:"ما ميزة استخدام State Machine في المشاريع المتقدمة؟",answers:["جعل انتقال النظام بين الأوضاع منظماً وواضحاً","إلغاء الحاجة للتحكم المنطقي","زيادة عدد البطاريات"],correct:0},
+  {cat:"coding",icon:"⚡",title:"البرمجة (16): المقاطعات Interrupts بالتفصيل",desc:"الاستجابة السريعة للأحداث الطارئة عبر attachInterrupt().",theory:["تسمح المقاطعة بالاستجابة الفورية لحدث خارجي دون انتظار انتهاء دورة طويلة."],wokwiTask:"في Wokwi: اربط مقاطعة بمنفذ مقاطعة مدعوم واطبع إشعاراً عند حدوثها، ثم الصق الرابط وكودك الخاص.",codeDetail:"• نستخدم volatile للمتغيرات المشتركة مع دالة المقاطعة.",code:"volatile int trigCount=0;void onPulse(){trigCount++;}\nvoid setup(){Serial.begin(9600);attachInterrupt(digitalPinToInterrupt(2),onPulse,FALLING);}\nvoid loop(){Serial.println(trigCount);delay(500);}",question:"لماذا نضع volatile على المتغير المعدّل داخل دالة المقاطعة؟",answers:["لضمان قراءة قيمته المحدثة من الذاكرة دون تحسين مضلل من المترجم","لزيادة سعة البطارية","لتغيير لون الشاشة"],correct:0},
+  {cat:"coding",icon:"👉",title:"البرمجة (17): المؤشرات Pointers والمراجع بالتفصيل",desc:"فهم العناوين في الذاكرة وكيفية تمرير البيانات بكفاءة.",theory:["يحفظ المؤشر عنوان متغير آخر في الذاكرة ويتيح الوصول إلى قيمته أو تعديلها."],wokwiTask:"في Wokwi: عرّف متغيراً ومؤشراً يشير إليه واطبع القيمة عبر المؤشر، ثم الصق الرابط وكودك الخاص.",codeDetail:"• & تستخرج عنوان المتغير و* تفك الإشارة للوصول للقيمة.",code:"void setup(){Serial.begin(9600);int x=42;int *ptr=&x;Serial.println(*ptr);}\nvoid loop(){}",question:"ماذا يمثل الرمز & قبل اسم متغير في لغة C/C++؟",answers:["عنوان المتغير في الذاكرة","عملية قسمة","إنهاء البرنامج"],correct:0},
+  {cat:"coding",icon:"🗂️",title:"البرمجة (18): الهياكل struct وتنظيم البيانات",desc:"تجميع خصائص كيان أو حساس أو محرك في بنية واحدة.",theory:["تساعد struct على تجميع بيانات مترابطة مثل اسم الحساس ومنفذه وعتبته."],wokwiTask:"في Wokwi: عرّف struct لبيانات حساس أو جهاز واطبع حقولها، ثم الصق الرابط وكودك الخاص.",codeDetail:"• نصل إلى عناصر الهيكل باستخدام النقطة (.).",code:"struct SensorCfg{int pin;int threshold;};SensorCfg s1={A0,500};\nvoid setup(){Serial.begin(9600);Serial.println(s1.threshold);}\nvoid loop(){}",question:"ما فائدة استخدام struct في برمجة الأردوينو؟",answers:["تجميع متغيرات مترابطة في وحدة منظمة واحدة","زيادة جهد المنفذ الرقمي","حذف مكتبات النظام"],correct:0},
+  {cat:"coding",icon:"📡",title:"البرمجة (19): الاتصال التسلسلي UART / Serial بالتفصيل",desc:"إرسال واستقبال البيانات النصية والرقمية بين اللوحة والحاسوب.",theory:["يجب تطابق سرعة البود (Baud Rate) مثل 9600 بين الكود وشاشة المراقبة."],wokwiTask:"في Wokwi: استقبل أو أرسل بيانات عبر Serial واختبر عملها، ثم الصق الرابط وكودك الخاص.",codeDetail:"• Serial.available() يتحقق من وجود بيانات واردة.",code:"void setup(){Serial.begin(9600);Serial.println(\"Send text:\");}\nvoid loop(){if(Serial.available()){char c=Serial.read();Serial.print(\"Got: \");Serial.println(c);}}",question:"ماذا يحدث إذا اختلف Baud Rate بين الكود وSerial Monitor؟",answers:["تظهر رموز غير مفهومة أو مشوّهة","يزداد حجم الذاكرة","ينطفئ زر Reset"],correct:0},
+  {cat:"coding",icon:"🔗",title:"البرمجة (20): بروتوكول I2C و Wire.h بالتفصيل",desc:"ربط عدة أجهزة على خطي SDA وSCL باستخدام العناوين.",theory:["يعتمد I2C على خط البيانات SDA وخط الساعة SCL ولكل جهاز عنوان فريد."],wokwiTask:"في Wokwi: فعّل Wire.begin() واختبر التواصل التسلسلي المرتبط بجهاز I2C، ثم الصق الرابط وكودك الخاص.",codeDetail:"• نبدأ Wire.begin() في setup() قبل مخاطبة الأجهزة.",code:"#include <Wire.h>\nvoid setup(){Wire.begin();Serial.begin(9600);Serial.println(\"I2C Bus Initialized\");}\nvoid loop(){}",question:"ما الخطان الأساسيان لبروتوكول I2C في الأردوينو؟",answers:["SDA و SCL","TX و RX فقط","MISO و MOSI فقط"],correct:0},
+  {cat:"coding",icon:"⚙️",title:"البرمجة (21): بروتوكول SPI و SPI.h بالتفصيل",desc:"الاتصال عالي السرعة عبر SCK وMOSI وMISO وSS.",theory:["يتميز SPI بسرعة نقل عالية ويستخدم خط تحديد الشريحة (SS/CS) لاختيار الجهاز."],wokwiTask:"في Wokwi: أعدّ تهيئة SPI واطبع حالة التهيئة في Serial Monitor، ثم الصق الرابط وكودك الخاص.",codeDetail:"• SPI.begin() يهيئ خطوط الاتصال التسلسلي السريع.",code:"#include <SPI.h>\nvoid setup(){SPI.begin();Serial.begin(9600);Serial.println(\"SPI Ready\");}\nvoid loop(){}",question:"ما وظيفة خط SS (أو CS) في بروتوكول SPI؟",answers:["تحديد الجهاز الطرفي المراد التواصل معه","قياس درجة الحرارة","توليد الجهد المتناوب"],correct:0},
+  {cat:"coding",icon:"🖥️",title:"البرمجة (22): قراءة المدخلات الرقمية والتماثلية معاً",desc:"الدمج بين digitalRead وanalogRead في نظام مراقبة متكامل.",theory:["تُستخدم المدخلات الرقمية للحالات الثنائية والمدخلات التماثلية للقياسات المتدرجة."],wokwiTask:"في Wokwi: اجمع بين قراءة زر/إشارة رقمية وقراءة تماثلية واطبعهما، ثم الصق الرابط وكودك الخاص.",codeDetail:"• نقرأ المدخل التماثلي والرقمي معاً في loop().",code:"void setup(){pinMode(2,INPUT);Serial.begin(9600);}\nvoid loop(){int d=digitalRead(2);int a=analogRead(A0);Serial.print(\"D=\");Serial.print(d);Serial.print(\" A=\");Serial.println(a);delay(400);}",question:"ما الفرق بين digitalRead وanalogRead على Arduino Uno؟",answers:["digitalRead يعطي HIGH/LOW وanalogRead يقرأ قيمة متدرجة (0..1023)","كلاهما يقرأ الحرارة فقط","analogRead يطفئ اللوحة"],correct:0},
+  {cat:"coding",icon:"🏗️",title:"البرمجة (23): تنظيم المشاريع الكبيرة والختام",desc:"بناء مشروع متكامل يجمع الحساس والقرار المنطقي والمشغل بأمان.",theory:["البرمجة الجيدة تبدأ بتعريف الثوابت بوضوح، ثم تهيئة العتاد، ثم منطق واضح قابل للاختبار."],wokwiTask:"في Wokwi: أنشئ مشروعاً ختامياً متكاملاً يجمع الإدخال والمنطق والإخراج، ثم الصق الرابط وكودك الخاص.",codeDetail:"• نجمع الإدخال والشرط والإخراج في بنية واضحة وقابلة للتوسع.",code:"const int sensorPin=A0,actPin=13;void setup(){pinMode(actPin,OUTPUT);Serial.begin(9600);}\nvoid loop(){int val=analogRead(sensorPin);bool alert=(val>512);digitalWrite(actPin,alert);Serial.println(alert?\"ALERT\":\"NORMAL\");delay(300);}",question:"ما الخطوة الأفضل عند بناء مشروع روبوتيك متكامل؟",answers:["اختبار كل جزء على حدة ثم دمجه مع منطق واضح وتوثيق","توصيل جميع الأسلاك عشوائياً دون فحص","تجاهل رسائل المراقبة"],correct:0}
 ];
-
-const categoriesCycle = ["boards", "sensors", "motors", "coding"];
-const lessons = [...coreLessons];
-for (let i = coreLessons.length; i < TOTAL_LESSONS_TARGET; i++) {
-  const cat = categoriesCycle[i % categoriesCycle.length];
-  const n = i + 1;
-  lessons.push({
-    cat,
-    icon: cat === "boards" ? "🧩" : cat === "sensors" ? "📡" : cat === "motors" ? "⚙️" : "🧠",
-    title: `الدرس ${n}: تطبيق متقدم في الروبوتيك والبرمجة`,
-    desc: `درس تطبيقي ضمن مسار الـ 49 درساً مع تحليل رابط مشروع Wokwi وقفل تسلسلي.`,
-    theory: [
-      `يربط هذا الدرس (${n} من ${TOTAL_LESSONS_TARGET}) بين قراءة الإشارات واتخاذ القرار المنطقي وتشغيل المشغلات.`,
-      `يجب التحقق من سلامة التوصيلات وتوافق الجهد قبل تشغيل المحاكاة في Wokwi.`
-    ],
-    wokwiTask: `في Wokwi: أنشئ مشروع الدرس رقم ${n}، شغّل المحاكاة، ثم الصق رابط المشروع لتحليله.`,
-    codeDetail: `• نُهيئ المنافذ في setup() مرة واحدة.\n• داخل loop() نقرأ الإشارة ونحدّث الحالة حسب الشرط البرمجي.`,
-    code: `const int pinCtrl = 13;\nvoid setup() {\n  pinMode(pinCtrl, OUTPUT);\n  Serial.begin(9600);\n}\nvoid loop() {\n  digitalWrite(pinCtrl, HIGH);\n  delay(400);\n  digitalWrite(pinCtrl, LOW);\n  delay(400);\n}`,
-    question: `ما الخطوة الأساسية قبل اعتماد نتيجة مشروع Wokwi في الدرس ${n}؟`,
-    answers: [
-      "تنفيذ التعليمات وتشغيل المحاكاة وإدخال رابط مشروع Wokwi صحيح",
-      "تجاوز المحاكاة دون تشغيلها",
-      "فصل الطاقة عن الدارة"
-    ],
-    correct: 0
-  });
-}
 
 const exams = [
   {id:0,afterLesson:7,title:"الفرض التقييمي الأول (الدروس 1 إلى 7)",desc:"5 أسئلة — كل سؤال صحيح يمنحك 5 نقاط (المجموع 25 نقطة).",questions:[
@@ -220,49 +289,49 @@ const exams = [
     {q:"2. ما الذي يميز A6 وA7 في Nano؟",a:["مداخل تماثلية فقط","منافذ 220V","شاشة لمس"],c:0},
     {q:"3. كم عدد منافذ Serial العتادية في Mega 2560؟",a:["4 منافذ","منفذ واحد","صفر"],c:0},
     {q:"4. ما ميزة ATmega32U4 في Leonardo؟",a:["اتصال USB مدمج كلوحة مفاتيح/فأرة","تخزين 1TB","طاقة شمسية فقط"],c:0},
-    {q:"5. لماذا نقسم على 2 في حساب مسافة Ultrasonic؟",a:["لأن الموجة تذهب وترجع","لتحويل السنتيمتر إلى متر","لزيادة الجهد"],c:0}
+    {q:"5. لماذا يجب الانتباه عند توصيل حساسات 5V بلوحة Due؟",a:["لأن منافذ Due تعمل بجهد منطقي 3.3V","لأنها تعمل بالبخار","لأنها لا تقبل الكود"],c:0}
   ]},
   {id:1,afterLesson:14,title:"الفرض التقييمي الثاني (الدروس 8 إلى 14)",desc:"5 أسئلة — كل سؤال صحيح يمنحك 5 نقاط (المجموع 25 نقطة).",questions:[
-    {q:"1. ما معادلة الحرارة المئوية لـ TMP36؟",a:["(voltage - 0.5) * 100.0","voltage + 50","voltage * 2"],c:0},
-    {q:"2. ما الدالة التي تضبط زاوية Servo؟",a:["write(angle)","read(angle)","clear(angle)"],c:0},
-    {q:"3. ما ميزة millis() مقارنة بـ delay()؟",a:["توقيت غير مانع دون تجميد البرنامج","يمنع المتغيرات","يلغي المنفذ 13"],c:0},
-    {q:"4. ما شرط إكمال الدرس في النظام؟",a:["نجاح تحليل رابط Wokwi والإجابة الصحيحة","الضغط العشوائي فقط","حذف الكود"],c:0},
-    {q:"5. كم نقطة يمنحها السؤال الصحيح في الفرض؟",a:["5 نقاط","نقطة واحدة","100 نقطة"],c:0}
+    {q:"1. ما الجهد المنطقي الأساسي لمنافذ ESP32؟",a:["3.3V","12V","220V"],c:0},
+    {q:"2. لماذا نقسم على 2 في حساب مسافة Ultrasonic؟",a:["لأن الموجة تذهب وترجع","لتحويل السنتيمتر إلى متر","لزيادة الجهد"],c:0},
+    {q:"3. ماذا يحدث لمقاومة LDR عندما يزداد الضوء؟",a:["تقل مقاومتها","تزيد لمالانهاية","تنقطع"],c:0},
+    {q:"4. ما معادلة الحرارة المئوية لـ TMP36؟",a:["(voltage - 0.5) * 100.0","voltage + 50","voltage * 2"],c:0},
+    {q:"5. ماذا يقيس حساس DHT22؟",a:["درجة الحرارة والرطوبة النسبية","الضغط الجوي فقط","السرعة الزاوية"],c:0}
   ]},
   {id:2,afterLesson:21,title:"الفرض التقييمي الثالث (الدروس 15 إلى 21)",desc:"5 أسئلة — كل سؤال صحيح يمنحك 5 نقاط (المجموع 25 نقطة).",questions:[
-    {q:"1. ما الجهد المنطقي الأساسي لمنافذ ESP32؟",a:["3.3V","12V","220V"],c:0},
-    {q:"2. ماذا يحدث لمقاومة LDR عند زيادة الضوء؟",a:["تقل مقاومتها","تزيد لمالانهاية","تنقطع"],c:0},
-    {q:"3. أين تُنفذ دالة setup()؟",a:["مرة واحدة عند التشغيل","كل 1 ملي ثانية","بعد إطفاء اللوحة"],c:0},
-    {q:"4. متى يُفتح الدرس التالي؟",a:["بعد إتمام الدرس الحالي بنجاح","قبل فتح الدرس الحالي","دون أي شروط"],c:0},
-    {q:"5. متى يُفتح هذا الفرض؟",a:["بعد إتمام الدروس المطلوبة قبله","من البداية دون دروس","عند الضغط على Reset"],c:0}
+    {q:"1. ماذا يمثل خرج PIR عندما يلتقط حركة؟",a:["إشارة رقمية HIGH","موجة صوتية","تيار متناوب 220V"],c:0},
+    {q:"2. أي بروتوكول يعتمد عليه MPU6050 عادة؟",a:["I2C (SDA و SCL)","HDMI","RS-232 فقط"],c:0},
+    {q:"3. لماذا لا نغذّي محرك DC كبيراً مباشرة من منفذ Arduino الرقمي؟",a:["لأن التيار المطلوب قد يتجاوز قدرة المنفذ ويضر اللوحة","لأن المحرك لا يقبل الكهرباء","لأن الكود يتوقف"],c:0},
+    {q:"4. ما الدالة التي تضبط زاوية Servo؟",a:["write(angle)","read(angle)","clear(angle)"],c:0},
+    {q:"5. ما الفائدة الأساسية لاستخدام Relay Module؟",a:["التحكم في دائرة حمل مع عزل كهربائي بين التحكم والحمل","زيادة سعة الذاكرة","قراءة الأشعة تحت الحمراء"],c:0}
   ]},
   {id:3,afterLesson:28,title:"الفرض التقييمي الرابع (الدروس 22 إلى 28)",desc:"5 أسئلة — كل سؤال صحيح يمنحك 5 نقاط (المجموع 25 نقطة).",questions:[
-    {q:"1. ما فائدة فصل نقط الدروس عن نقط الفروض؟",a:["تتبع أداء الدروس والاختبارات بوضوح","إخفاء النقاط","تعطيل العداد"],c:0},
-    {q:"2. ما الدالة التي تقرأ مدخلاً تماثلياً؟",a:["analogRead()","digitalWrite()","pinMode()"],c:0},
-    {q:"3. ما فائدة المقاومة مع LED؟",a:["الحد من التيار وحماية LED","زيادة الجهد","تخزين الكود"],c:0},
-    {q:"4. ماذا يحدث إذا فشل تحليل رابط Wokwi؟",a:["يبقى إكمال الدرس مقفلاً","يُفتح الدرس التالي فوراً","تُضاف 500 نقطة"],c:0},
-    {q:"5. كم عدد الدروس في المسار الكامل؟",a:["49 درساً","5 دروس فقط","100 درس"],c:0}
+    {q:"1. أي دالة تُستخدم لإصدار نغمة صوتية بتردد معين على Buzzer؟",a:["tone(pin, frequency);","digitalRead(pin);","delayMicroseconds(pin);"],c:0},
+    {q:"2. كم مرة تُنفذ دالة setup() في دورة تشغيل واحدة؟",a:["مرة واحدة عند التشغيل أو إعادة الضبط","بشكل لانهائي كل ملي ثانية","مرة واحدة بعد إطفاء الطاقة"],c:0},
+    {q:"3. ما فائدة استخدام الكلمة المفتاحية const؟",a:["تعريف قيمة ثابتة لا تتغير أثناء تنفيذ البرنامج","حذف المتغيرات تلقائياً","رفع تردد المعالج"],c:0},
+    {q:"4. ما الفرق الصحيح بين = و == في لغة C/C++ الخاصة بالأردوينو؟",a:["= لإسناد قيمة و == للمقارنة بين قيمتين","هما بنفس الوظيفة تماماً","== يحذف المتغير"],c:0},
+    {q:"5. كم مرة تتكرر حلقة for (int i = 0; i < 4; i++)؟",a:["4 مرات (0 و1 و2 و3)","3 مرات فقط","مرة واحدة"],c:0}
   ]},
   {id:4,afterLesson:35,title:"الفرض التقييمي الخامس (الدروس 29 إلى 35)",desc:"5 أسئلة — كل سؤال صحيح يمنحك 5 نقاط (المجموع 25 نقطة).",questions:[
-    {q:"1. ما وظيفة pinMode(pin, OUTPUT)؟",a:["ضبط المنفذ كإخراج رقمي","قراءة الجهد التماثلي","إرسال Wi-Fi"],c:0},
-    {q:"2. ما الفرق بين = و ==؟",a:["= للإسناد و == للمقارنة","هما متطابقان","== يمسح الذاكرة"],c:0},
-    {q:"3. ما فائدة التوقيت بـ millis()؟",a:["تنفيذ مهام دورية دون إيقاف loop()","زيادة سرعة الساعة","تغيير لون LED"],c:0},
-    {q:"4. ما نتيجة (true && true)؟",a:["true","false","خطأ نحوي"],c:0},
-    {q:"5. كيف نضمن فتح الفروض التالية؟",a:["بإتمام الدروس السابقة بنجاح","بتخطي الدروس","بإغلاق المتصفح"],c:0}
+    {q:"1. ما الذي يميز do-while عن while؟",a:["تنفيذ جسم الحلقة مرة واحدة على الأقل قبل اختبار الشرط","عدم الحاجة لأي شرط","إيقاف البرنامج نهائياً"],c:0},
+    {q:"2. ما فهرس العنصر الأول في مصفوفة int arr[5]؟",a:["0","1","5"],c:0},
+    {q:"3. لماذا نكتب break داخل كل case في بنية switch؟",a:["للخروج من الحالة الحالية وعدم متابعة الحالات التالية تلقائياً","لتعريف متغير جديد","لإعادة تشغيل اللوحة"],c:0},
+    {q:"4. لماذا نفضل millis() على delay() في المشاريع التفاعلية؟",a:["لأنه لا يجمّد المعالج ويسمح باستمرار المراقبة","لأنه يرفع الجهد","لأنه يحذف الكود"],c:0},
+    {q:"5. ماذا تفعل الدالة map(val, 0, 1023, 0, 255)؟",a:["تحوّل قيمة من نطاق 0..1023 إلى نطاق مكافئ 0..255","تحذف قيمة المتغير","تطفيء المنفذ التسلسلي"],c:0}
   ]},
   {id:5,afterLesson:42,title:"الفرض التقييمي السادس (الدروس 36 إلى 42)",desc:"5 أسئلة — كل سؤال صحيح يمنحك 5 نقاط (المجموع 25 نقطة).",questions:[
-    {q:"1. ما شرط النجاح في الفرض؟",a:["الإجابة الصحيحة على 3 أسئلة من 5 على الأقل","سؤال واحد فقط","صفر إجابة"],c:0},
-    {q:"2. كم نقطة في الفرض عند الإجابة الصحيحة على 4 أسئلة؟",a:["20 نقطة (4 × 5)","4 نقاط","10 نقاط"],c:0},
-    {q:"3. ما فائدة التحقق من رابط Wokwi؟",a:["ربط التعلم بالتطبيق العملي في المحاكي","إلغاء الكود","تبطيء الصفحة"],c:0},
-    {q:"4. ما دالة إرسال إشارة رقمية HIGH/LOW؟",a:["digitalWrite()","analogRead()","Serial.begin()"],c:0},
-    {q:"5. ما منفذ الأرضي المرجعي؟",a:["GND","TX","A0"],c:0}
+    {q:"1. لماذا نستخدم متوسط عدة قراءات للحساسات؟",a:["لتقليل تأثير الضوضاء والتذبذب العشوائي","لزيادة طول الكابل","لتعطيل الذاكرة"],c:0},
+    {q:"2. ما حالة المنفذ الطبيعي عند استخدام INPUT_PULLUP دون ضغط الزر؟",a:["HIGH","0 فولت دائماً بدون تفاعل","منفذ إخراج 12V"],c:0},
+    {q:"3. لماذا نضع volatile على المتغير المعدّل داخل دالة المقاطعة؟",a:["لضمان قراءة قيمته المحدثة من الذاكرة دون تحسين مضلل من المترجم","لزيادة سعة البطارية","لتغيير لون الشاشة"],c:0},
+    {q:"4. ماذا يمثل الرمز & قبل اسم متغير في لغة C/C++؟",a:["عنوان المتغير في الذاكرة","عملية قسمة","إنهاء البرنامج"],c:0},
+    {q:"5. ماذا يحدث إذا اختلف Baud Rate بين الكود وSerial Monitor؟",a:["تظهر رموز غير مفهومة أو مشوّهة","يزداد حجم الذاكرة","ينطفئ زر Reset"],c:0}
   ]},
   {id:6,afterLesson:49,title:"الفرض التقييمي السابع الختامي (الدروس 43 إلى 49)",desc:"5 أسئلة — كل سؤال صحيح يمنحك 5 نقاط (المجموع 25 نقطة).",questions:[
-    {q:"1. كم درساً يضم المسار الكامل؟",a:["49 درساً","20 درساً","12 درساً"],c:0},
-    {q:"2. ما قيمة كل سؤال صحيح في الفرض؟",a:["5 نقاط","2 نقطة","10 نقاط"],c:0},
-    {q:"3. ماذا يفعل النظام إذا لم تُنفذ التعليمات؟",a:["يمنع إكمال الدرس وفتح التالي والفرض التالي","يكمل الدرس تلقائياً","يحذف النقاط القديمة"],c:0},
-    {q:"4. كيف تُحسب نقط الفروض؟",a:["عدد الأسئلة الصحيحة × 5","عدد الدروس فقط","نقاط Wokwi فقط"],c:0},
-    {q:"5. ما الهدف من التسلسل المقيد؟",a:["بناء الكفاءة خطوة بخطوة قبل الانتقال","تأخير الطالب بلا سبب","إخفاء المحتوى"],c:0}
+    {q:"1. ما الخطان الأساسيان لبروتوكول I2C في الأردوينو؟",a:["SDA و SCL","TX و RX فقط","MISO و MOSI فقط"],c:0},
+    {q:"2. ما وظيفة خط SS (أو CS) في بروتوكول SPI؟",a:["تحديد الجهاز الطرفي المراد التواصل معه","قياس درجة الحرارة","توليد الجهد المتناوب"],c:0},
+    {q:"3. ما الفرق بين digitalRead وanalogRead على Arduino Uno؟",a:["digitalRead يعطي HIGH/LOW وanalogRead يقرأ قيمة متدرجة (0..1023)","كلاهما يقرأ الحرارة فقط","analogRead يطفئ اللوحة"],c:0},
+    {q:"4. كم درساً يضم المسار الكامل؟",a:["49 درساً","20 درساً","12 درساً"],c:0},
+    {q:"5. كم نقطة يمنحها كل سؤال صحيح في الفرض؟",a:["5 نقاط","نقطة واحدة","100 نقطة"],c:0}
   ]}
 ];
 
@@ -272,6 +341,9 @@ let practicalPassed = JSON.parse(localStorage.getItem("rob49_prac") || "[]");
 let examsPassed = JSON.parse(localStorage.getItem("rob49_ex_pass") || "[]");
 let examScores = JSON.parse(localStorage.getItem("rob49_ex_scores") || "{}");
 let wokwiLinks = JSON.parse(localStorage.getItem("rob49_links") || "{}");
+let wokwiSnippets = JSON.parse(localStorage.getItem("rob49_snippets") || "{}");
+let chatMessages = JSON.parse(localStorage.getItem("rob49_chat_msgs") || "[]");
+let teacherAutoConfig = JSON.parse(localStorage.getItem("rob49_auto_endpoint") || '{"endpoint":""}');
 let current = -1, selected = -1, currentFilter = "all", currentExam = -1;
 
 function save() {
@@ -281,6 +353,50 @@ function save() {
   localStorage.setItem("rob49_ex_pass", JSON.stringify(examsPassed));
   localStorage.setItem("rob49_ex_scores", JSON.stringify(examScores));
   localStorage.setItem("rob49_links", JSON.stringify(wokwiLinks));
+  localStorage.setItem("rob49_snippets", JSON.stringify(wokwiSnippets));
+  localStorage.setItem("rob49_chat_msgs", JSON.stringify(chatMessages));
+  localStorage.setItem("rob49_auto_endpoint", JSON.stringify(teacherAutoConfig));
+}
+
+function isStrictWokwiProjectUrl(url) {
+  const match = /^https?:\/\/(?:www\.)?wokwi\.com\/projects\/([a-zA-Z0-9_-]{6,})\/?$/i.exec(url);
+  if (!match) return false;
+  const projectId = match[1];
+  if (/^(.)\1+$/.test(projectId)) return false;
+  if (/^(123456+|test|demo|example|sample|placeholder)/i.test(projectId)) return false;
+  return true;
+}
+
+function normalizeCode(str) {
+  return (str || "").replace(/\/\/[^\n]*/g, "").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s+/g, " ").trim();
+}
+
+function validateStudentArduinoCode(snippetText, lessonObj) {
+  if (!snippetText || /wokwi\.com/i.test(snippetText) || /^https?:\/\//i.test(snippetText.trim())) {
+    return { ok: false, reason: "✗ لا تضع رابطاً في خانة الكود — اكتب أو الصق كود sketch.ino البرمجي الخاص بالمشروع." };
+  }
+  const clean = normalizeCode(snippetText);
+  if (clean.length < 45) {
+    return { ok: false, reason: "✗ الكود قصير جداً أو خاوٍ ولا يحتوي على بنية برنامج أردوينو فعلية." };
+  }
+  const hasSetup = /void\s+setup\s*\(\s*\)\s*\{[^}]+\}/.test(clean);
+  const hasLoop = /void\s+loop\s*\(\s*\)\s*\{[^}]+\}/.test(clean);
+  if (!hasSetup || !hasLoop) {
+    return { ok: false, reason: "✗ المشروع يبدو خاوياً: يجب أن يحتوي الكود على void setup() و void loop() بداخلهما تعليمات فعلية." };
+  }
+  const hasRealAction = /(pinMode|digitalWrite|analogRead|analogWrite|Serial\.begin|Serial\.print|tone|attach|step|Wire\.begin|SPI\.begin|pulseIn)/i.test(clean);
+  if (!hasRealAction) {
+    return { ok: false, reason: "✗ الكود لا يحتوي على أي تعليمة تحكم أو قراءة أو اتصال حقيقية داخل setup/loop." };
+  }
+  if (normalizeCode(lessonObj.code) === clean) {
+    return { ok: false, reason: "✗ لا تنسخ كود الدرس الجاهز حرفياً — عدّل أو اكتب كودك الخاص المطبق في مشروعك." };
+  }
+  return { ok: true, reason: "✓ تم التحقق من وجود كود أردوينو فعلي غير خاوٍ وخاص بمشروعك." };
+}
+
+function revokeLessonPractical(lessonIdx) {
+  practicalPassed = practicalPassed.filter(x => x !== lessonIdx);
+  completed = completed.filter(x => x !== lessonIdx);
 }
 
 function isLessonUnlocked(index) {
@@ -304,10 +420,107 @@ function getExamPoints() {
 }
 
 function showPage(name) {
-  ["homePage", "lessonsPage", "lessonPage", "examPage", "progressPage", "aboutPage"].forEach(id => document.getElementById(id).classList.add("hidden"));
+  ["homePage", "lessonsPage", "lessonPage", "examPage", "chatPage", "progressPage", "aboutPage"].forEach(id => document.getElementById(id).classList.add("hidden"));
   document.getElementById(name + "Page").classList.remove("hidden");
   if (name === "home" || name === "lessons" || name === "progress") renderAll();
+  if (name === "chat") renderChat();
   window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderChat() {
+  const listEl = document.getElementById("chatMessagesList");
+  if (!chatMessages.length) {
+    listEl.innerHTML = `<p class="muted" style="margin:0">لا توجد رسائل في هذا الجهاز بعد. اكتب سؤالك ليرسله النظام تلقائياً إلى الأستاذ.</p>`;
+    return;
+  }
+  listEl.innerHTML = chatMessages.slice().reverse().map(m => `
+    <div class="msg-item">
+      <div class="msg-meta">
+        <span><strong>${escapeHtml(m.name)}</strong> • <span class="tag">${escapeHtml(m.topic)}</span> • <span class="tag pts-tag">${escapeHtml(m.deliveryStatus)}</span></span>
+        <span>${escapeHtml(m.time)}</span>
+      </div>
+      <div>${escapeHtml(m.text)}</div>
+    </div>
+  `).join("");
+}
+
+function escapeHtml(str) {
+  return String(str).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+function unlockTeacherPanel() {
+  const pin = (document.getElementById("teacherPinInput").value || "").trim();
+  const msg = document.getElementById("teacherPinMsg");
+  if (pin !== TEACHER_PASSCODE) {
+    msg.style.color = "#fca5a5";
+    msg.textContent = "الرمز السري غير صحيح.";
+    return;
+  }
+  msg.style.color = "#6ee7b7";
+  msg.textContent = "تم فتح إعدادات الأستاذ.";
+  document.getElementById("teacherEndpointSecret").value = teacherAutoConfig.endpoint || "";
+  document.getElementById("teacherPrivatePanel").classList.remove("hidden");
+}
+
+function lockTeacherPanel() {
+  document.getElementById("teacherPrivatePanel").classList.add("hidden");
+  document.getElementById("teacherPinInput").value = "";
+  document.getElementById("teacherEndpointSecret").value = "";
+  document.getElementById("teacherPinMsg").textContent = "تم إغلاق وإخفاء الإعدادات.";
+}
+
+function saveTeacherContact() {
+  const endpoint = (document.getElementById("teacherEndpointSecret").value || "").trim();
+  teacherAutoConfig = { endpoint };
+  save();
+  document.getElementById("contactSavedMsg").textContent = "✓ تم حفظ إعداد الاستقبال التلقائي";
+}
+
+async function handleSendStudentMessage() {
+  const name = (document.getElementById("studentNameInput").value || "").trim() || "تلميذ";
+  const topic = document.getElementById("studentTopicSelect").value;
+  const text = (document.getElementById("studentMsgInput").value || "").trim();
+  const fb = document.getElementById("chatSendFeedback");
+
+  if (!text) {
+    fb.style.color = "#ffb36b";
+    fb.textContent = "اكتب سؤالك أو ملاحظتك أولاً قبل الإرسال.";
+    return;
+  }
+
+  const nowStr = new Date().toLocaleString("ar-MA");
+  let deliveryStatus = "محفوظ في الشات (بانتظار ربط نقطة الاستقبال التلقائي)";
+
+  if (teacherAutoConfig.endpoint && /^https?:\/\//i.test(teacherAutoConfig.endpoint)) {
+    try {
+      const res = await fetch(teacherAutoConfig.endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({ student: name, topic, time: nowStr, message: text })
+      });
+      if (res.ok) {
+        deliveryStatus = "تم الإرسال تلقائياً للأستاذ عبر النظام";
+        fb.style.color = "#35c58b";
+        fb.textContent = "✓ تم إرسال رسالتك تلقائياً إلى الأستاذ عبر النظام.";
+      } else {
+        deliveryStatus = "تعذر الإرسال التلقائي — تحقق من نقطة الاستقبال";
+        fb.style.color = "#ffb36b";
+        fb.textContent = "تم حفظ الرسالة محلياً، لكن تعذر إرسالها تلقائياً؛ راجع إعداد نقطة الاستقبال.";
+      }
+    } catch (err) {
+      deliveryStatus = "تعذر الاتصال بنقطة الاستقبال التلقائي";
+      fb.style.color = "#ffb36b";
+      fb.textContent = "تم حفظ الرسالة محلياً، لكن تعذر الاتصال التلقائي بنقطة الاستقبال.";
+    }
+  } else {
+    fb.style.color = "#ffd166";
+    fb.textContent = "تم تسجيل الرسالة في الشات. أضف رابط الاستقبال التلقائي في إعدادات الأستاذ ليقوم النظام بالإرسال التلقائي في الخلفية.";
+  }
+
+  chatMessages.push({ name, topic, text, time: nowStr, deliveryStatus });
+  save();
+  renderChat();
+  document.getElementById("studentMsgInput").value = "";
 }
 
 function lessonCard(i) {
@@ -384,7 +597,7 @@ function renderAll() {
     return `<p>${examsPassed.includes(ex.id) ? "🏆" : "📝"} <strong>${ex.title}</strong>: ${q * EXAM_PER_QUESTION_PTS} نقطة (${q}/5 أسئلة صحيحة)</p>`;
   }).join("");
 
-  document.getElementById("progressItems").innerHTML = `<h4>تفاصيل الدروس (49 درساً — سؤال +20 • رابط Wokwi +30 • إتمام +50):</h4>` + lessons.map((l, i) => {
+  document.getElementById("progressItems").innerHTML = `<h4>تفاصيل الدروس (49 درساً — سؤال +20 • فحص Wokwi +30 • إتمام +50):</h4>` + lessons.map((l, i) => {
     const p = (quizPassed.includes(i) ? LESSON_QUIZ_PTS : 0) + (practicalPassed.includes(i) ? LESSON_WOKWI_PTS : 0) + (completed.includes(i) ? LESSON_COMPLETE_PTS : 0);
     return `<p>${completed.includes(i) ? "✅" : "⬜"} ${i + 1}. ${l.title} — <strong>${p} نقطة</strong></p>`;
   }).join("");
@@ -392,32 +605,40 @@ function renderAll() {
 
 function analyzeProjectLinkAndTasks(lessonIdx) {
   const rawUrl = (document.getElementById("wokwiProjectUrl")?.value || "").trim();
+  const snippetVal = (document.getElementById("wokwiCodeSnippet")?.value || "").trim();
+  const prevUrl = wokwiLinks[lessonIdx] || "";
+  const prevSnippet = wokwiSnippets[lessonIdx] || "";
+
+  if (rawUrl !== prevUrl || snippetVal !== prevSnippet) {
+    revokeLessonPractical(lessonIdx);
+  }
   wokwiLinks[lessonIdx] = rawUrl;
-  save();
+  wokwiSnippets[lessonIdx] = snippetVal;
 
   const chk1 = document.getElementById("taskChk1")?.checked;
   const chk2 = document.getElementById("taskChk2")?.checked;
   const reportEl = document.getElementById("projectAnalysisReport");
-  const isValidWokwiUrl = /^https?:\/\/(www\.)?wokwi\.com\/projects\/[a-zA-Z0-9_-]+/i.test(rawUrl);
+  const isValidWokwiUrl = isStrictWokwiProjectUrl(rawUrl);
+  const codeCheck = validateStudentArduinoCode(snippetVal, lessons[lessonIdx]);
 
   let checks = [];
-  checks.push(isValidWokwiUrl ? "✓ رابط مشروع Wokwi صحيح." : "✗ يجب إدخال رابط مشروع Wokwi صحيح مثل https://wokwi.com/projects/...");
+  checks.push(isValidWokwiUrl ? "✓ رابط مشروع Wokwi بمعرف مشروع صالح." : "✗ يجب إدخال رابط مشروع Wokwi حقيقي مثل https://wokwi.com/projects/482473297414097921");
+  checks.push(codeCheck.reason);
   checks.push(chk1 ? "✓ أكدت تنفيذ التوصيلات والمكونات المطلوبة." : "✗ لم تؤكد تنفيذ التوصيلات والمكونات المطلوبة.");
   checks.push(chk2 ? "✓ أكدت تشغيل المحاكاة والتحقق منها." : "✗ لم تؤكد تشغيل المحاكاة والتحقق منها.");
 
-  if (isValidWokwiUrl && chk1 && chk2) {
+  if (isValidWokwiUrl && codeCheck.ok && chk1 && chk2) {
     if (!practicalPassed.includes(lessonIdx)) {
       practicalPassed.push(lessonIdx);
-      save();
-      renderAll();
     }
-    reportEl.innerHTML = `<div style="color:#35c58b;font-weight:bold">✅ نتيجة التحليل: ناجحة! تم اعتماد رابط مشروعك ومنحك +${LESSON_WOKWI_PTS} نقطة.</div><ul style="margin:6px 0 0">${checks.map(c => `<li>${c}</li>`).join("")}</ul>`;
-  } else {
-    practicalPassed = practicalPassed.filter(x => x !== lessonIdx);
-    if (completed.includes(lessonIdx)) completed = completed.filter(x => x !== lessonIdx);
     save();
     renderAll();
-    reportEl.innerHTML = `<div style="color:#ff6b6b;font-weight:bold">⛔ نتيجة التحليل: لم يستوفِ التعليمات بعد — لن يُسمح بإكمال الدرس أو فتح التالي حتى تُصحّح.</div><ul style="margin:6px 0 0">${checks.map(c => `<li>${c}</li>`).join("")}</ul>`;
+    reportEl.innerHTML = `<div style="color:#35c58b;font-weight:bold">✅ رابط جيد! تم التحقق من وجود كود فعلي غير خاوٍ وتأكيد التعليمات (+${LESSON_WOKWI_PTS} نقطة).</div><ul style="margin:6px 0 0">${checks.map(c => `<li>${c}</li>`).join("")}</ul>`;
+  } else {
+    revokeLessonPractical(lessonIdx);
+    save();
+    renderAll();
+    reportEl.innerHTML = `<div style="color:#ff6b6b;font-weight:bold">⛔ لم يتم اعتماد الرابط: المشروع إما خاوٍ أو ينقصه الكود الفعلي/التحقق — لن يُسمح بإكمال الدرس حتى تُصحّح.</div><ul style="margin:6px 0 0">${checks.map(c => `<li>${c}</li>`).join("")}</ul>`;
   }
   updateFinish();
 }
@@ -432,14 +653,15 @@ function openLesson(i) {
   const l = lessons[i];
   const theoryHtml = l.theory.map(t => `<li>${t}</li>`).join("");
   const detailHtml = `<div class="deep-note"><strong>شرح البرمجة بالتفصيل:</strong><div style="white-space:pre-line;margin-top:6px">${l.codeDetail}</div></div>`;
-  const codeHtml = `<h3>الكود البرمجي</h3><div class="code-box"><pre>${l.code.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}</pre></div>`;
+  const codeHtml = `<h3>مثال مرجعي للشرح</h3><div class="code-box"><pre>${l.code.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}</pre></div>`;
   const optsHtml = l.answers.map((a, j) => `<button type="button" class="option opt-btn" data-opt="${j}">${String.fromCharCode(65 + j)}. ${a}</button>`).join("");
   const savedUrl = wokwiLinks[i] || "";
+  const savedSnippet = wokwiSnippets[i] || "";
 
   document.getElementById("lessonContent").innerHTML = `
     <div class="lesson-box">
       <span class="tag">الدرس ${i + 1} من ${lessons.length}</span>
-      <span class="tag pts-tag">سؤال +${LESSON_QUIZ_PTS} • مشروع Wokwi +${LESSON_WOKWI_PTS} • إتمام +${LESSON_COMPLETE_PTS}</span>
+      <span class="tag pts-tag">سؤال +${LESSON_QUIZ_PTS} • فحص مشروع Wokwi +${LESSON_WOKWI_PTS} • إتمام +${LESSON_COMPLETE_PTS}</span>
       <h2>${l.icon} ${l.title}</h2>
       <p class="muted">${l.desc}</p>
       <h3>1. الشرح</h3><ul>${theoryHtml}</ul>
@@ -448,18 +670,22 @@ function openLesson(i) {
     </div>
 
     <div class="lesson-box">
-      <h3>2. رابط مشروع Wokwi وتحليل التنفيذ <span class="score-badge">+${LESSON_WOKWI_PTS} نقطة</span></h3>
+      <h3>2. رابط مشروع Wokwi وكود sketch.ino الخاص بك <span class="score-badge">+${LESSON_WOKWI_PTS} نقطة</span></h3>
       <div class="task-box">
         <strong>التعليمات المطلوبة في Wokwi:</strong>
         <p style="margin:6px 0 0">${l.wokwiTask}</p>
       </div>
-      <a class="btn primary" href="https://wokwi.com/projects/new/arduino-uno" target="_blank" rel="noopener">افتح Wokwi وأنشئ المشروع</a>
+      <a class="btn primary" href="https://wokwi.com/projects/new/arduino-uno" target="_blank" rel="noopener">إنشاء مشروع جديد في Wokwi</a>
       <label style="display:block;margin-top:10px"><strong>الصق رابط مشروعك في Wokwi:</strong></label>
-      <input type="url" id="wokwiProjectUrl" value="${savedUrl}" placeholder="https://wokwi.com/projects/1234567890">
+      <input type="url" id="wokwiProjectUrl" value="${savedUrl}" placeholder="https://wokwi.com/projects/482473297414097921">
+      <div id="wokwiSnippetBox" style="margin-top:10px">
+        <label style="display:block"><strong>اكتب أو الصق كود sketch.ino الخاص بمشروعك (ليس رابطاً وليس فارغاً وليس نسخاً حرفياً لمثال الدرس):</strong></label>
+        <textarea id="wokwiCodeSnippet" dir="ltr" style="text-align:left;font-family:Consolas,Monaco,monospace" placeholder="const int led = 13;&#10;void setup() {&#10;  pinMode(led, OUTPUT);&#10;}&#10;void loop() {&#10;  digitalWrite(led, HIGH);&#10;  delay(300);&#10;  digitalWrite(led, LOW);&#10;  delay(300);&#10;}">${escapeHtml(savedSnippet)}</textarea>
+      </div>
       <label class="checkline"><input type="checkbox" id="taskChk1" ${practicalPassed.includes(i) ? "checked" : ""}> نفّذت التوصيلات والقطع المطلوبة في التعليمات بدقة.</label>
       <label class="checkline"><input type="checkbox" id="taskChk2" ${practicalPassed.includes(i) ? "checked" : ""}> شغّلت المحاكاة في Wokwi وتأكدت من عملها بدون أخطاء.</label>
       <button type="button" class="primary" id="analyzeProjectBtn">تحليل رابط المشروع والتعليمات</button>
-      <div id="projectAnalysisReport" class="analysis-report">${practicalPassed.includes(i) ? `<span style="color:#35c58b;font-weight:bold">✓ تم تحليل واعتماد رابط مشروعك مسبقاً (+${LESSON_WOKWI_PTS} نقطة).</span>` : `<span class="muted">أدخل رابط مشروع Wokwi وأكّد التعليمات ثم اضغط "تحليل رابط المشروع والتعليمات".</span>`}</div>
+      <div id="projectAnalysisReport" class="analysis-report">${practicalPassed.includes(i) ? `<span style="color:#35c58b;font-weight:bold">✓ تم التحقق من كود مشروعك واعتماده مسبقاً (+${LESSON_WOKWI_PTS} نقطة).</span>` : `<span class="muted">أدخل رابط Wokwi وكود sketch.ino الخاص بمشروعك (وليس الرابط نفسه)، ثم اضغط «تحليل رابط المشروع والتعليمات».</span>`}</div>
     </div>
 
     <div class="quiz">
@@ -472,9 +698,17 @@ function openLesson(i) {
 
     <div class="lesson-box">
       <button type="button" class="primary" id="finishBtn" disabled>إكمال الدرس (+${LESSON_COMPLETE_PTS} نقطة)</button>
-      <p class="muted" id="finishHint">لن يتم إكمال الدرس أو فتح الدرس/الفرض التالي إلا بعد نجاح تحليل مشروع Wokwi والإجابة الصحيحة عن السؤال.</p>
+      <p class="muted" id="finishHint">لن يتم إكمال الدرس أو فتح الدرس/الفرض التالي إلا بعد التحقق من كود مشروع Wokwi والإجابة الصحيحة عن السؤال.</p>
     </div>`;
 
+  const invalidateOnEdit = () => {
+    revokeLessonPractical(i);
+    save();
+    renderAll();
+    updateFinish();
+  };
+  document.getElementById("wokwiProjectUrl").addEventListener("input", invalidateOnEdit);
+  document.getElementById("wokwiCodeSnippet").addEventListener("input", invalidateOnEdit);
   document.querySelectorAll(".opt-btn").forEach(btn => btn.addEventListener("click", () => choose(Number(btn.dataset.opt))));
   document.getElementById("checkAnsBtn").addEventListener("click", checkAnswer);
   document.getElementById("finishBtn").addEventListener("click", finishLesson);
@@ -512,7 +746,7 @@ function updateFinish() {
   if (btn) btn.disabled = !ok;
   if (hint) hint.textContent = ok
     ? `تم التحقق بنجاح! اضغط إكمال الدرس للحصول على +${LESSON_COMPLETE_PTS} نقطة وفتح الخطوة التالية.`
-    : "مقفل: يجب نجاح تحليل رابط مشروع Wokwi والإجابة الصحيحة عن السؤال لتفعيل إكمال الدرس.";
+    : "مقفل: يجب إدخال رابط Wokwi صحيح وكود sketch.ino فعلي خاص بك وتأكيد التعليمات والإجابة الصحيحة عن السؤال لتفعيل إكمال الدرس.";
 }
 
 function finishLesson() {
@@ -582,7 +816,7 @@ function submitExam() {
 
 function resetProgress() {
   if (confirm("هل تريد إعادة ضبط جميع النقاط والتقدم؟")) {
-    completed = []; quizPassed = []; practicalPassed = []; examsPassed = []; examScores = {}; wokwiLinks = {};
+    completed = []; quizPassed = []; practicalPassed = []; examsPassed = []; examScores = {}; wokwiLinks = {}; wokwiSnippets = {};
     save();
     renderAll();
   }
@@ -590,9 +824,11 @@ function resetProgress() {
 
 document.getElementById("navHome").addEventListener("click", () => showPage("home"));
 document.getElementById("navLessons").addEventListener("click", () => showPage("lessons"));
+document.getElementById("navChat").addEventListener("click", () => showPage("chat"));
 document.getElementById("navProgress").addEventListener("click", () => showPage("progress"));
 document.getElementById("navAbout").addEventListener("click", () => showPage("about"));
 document.getElementById("startBtn").addEventListener("click", () => showPage("lessons"));
+document.getElementById("goChatBtn").addEventListener("click", () => showPage("chat"));
 document.getElementById("goExamsBtn").addEventListener("click", () => {
   currentFilter = "exams";
   document.querySelectorAll(".filter-btn").forEach(b => b.classList.toggle("active", b.dataset.filter === "exams"));
@@ -600,6 +836,10 @@ document.getElementById("goExamsBtn").addEventListener("click", () => {
 });
 document.getElementById("backLessonsBtn").addEventListener("click", () => showPage("lessons"));
 document.getElementById("backFromExamBtn").addEventListener("click", () => showPage("lessons"));
+document.getElementById("unlockTeacherBtn").addEventListener("click", unlockTeacherPanel);
+document.getElementById("lockTeacherBtn").addEventListener("click", lockTeacherPanel);
+document.getElementById("saveTeacherContactBtn").addEventListener("click", saveTeacherContact);
+document.getElementById("sendStudentMsgBtn").addEventListener("click", handleSendStudentMessage);
 document.getElementById("resetBtn").addEventListener("click", resetProgress);
 
 document.querySelectorAll(".filter-btn").forEach(btn => {
@@ -619,6 +859,7 @@ document.addEventListener("click", e => {
 });
 
 renderAll();
+renderChat();
 </script>
 </body>
 </html>
