@@ -45,7 +45,6 @@ main{max-width:1180px;margin:28px auto;padding:0 18px}
 .progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .3s}
 .hidden{display:none!important}.muted{color:var(--muted)}
 .lesson-box{margin-top:16px}.lesson-box h2{margin-top:0}.lesson-box h3{color:#8fe4e8}.lesson-box li{margin:7px 0}
-.notice{border-right:4px solid var(--accent);background:#132b43;padding:12px 15px;border-radius:10px;margin:14px 0}
 .deep-note{border-right:4px solid var(--accent2);background:#151d3d;padding:12px 15px;border-radius:10px;margin:14px 0}
 .task-box{border:1px solid #2b6cb0;background:#0d213a;padding:14px;border-radius:14px;margin:12px 0}
 .score-badge{display:inline-block;padding:4px 10px;border-radius:8px;font-size:12px;font-weight:bold;background:#1a3354;color:#8fe4e8;margin-inline-start:6px}
@@ -59,11 +58,8 @@ main{max-width:1180px;margin:28px auto;padding:0 18px}
 .feedback{font-weight:bold;margin-top:8px}
 .checkline{display:flex;gap:10px;align-items:flex-start;margin:10px 0;color:var(--muted)}
 input[type=checkbox]{accent-color:var(--accent);margin-top:8px;transform:scale(1.15)}
-input[type=url],input[type=text],input[type=password],textarea,select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:#081225;color:white;margin:8px 0;font-family:Tahoma,Arial,sans-serif}
+input[type=url],input[type=text],textarea,select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:#081225;color:white;margin:8px 0;font-family:Tahoma,Arial,sans-serif}
 textarea{min-height:95px;resize:vertical}
-.chat-messages{max-height:320px;overflow-y:auto;background:#081225;border:1px solid var(--border);border-radius:14px;padding:12px;margin:12px 0;display:flex;flex-direction:column;gap:10px}
-.msg-item{background:#132440;border:1px solid var(--border);border-radius:12px;padding:10px 12px}
-.msg-meta{font-size:12px;color:#7fe8ed;margin-bottom:4px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .points-split{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
 .split-card{background:#0b182e;border:1px solid var(--border);border-radius:14px;padding:14px}
 footer{text-align:center;color:var(--muted);padding:35px 15px;border-top:1px solid var(--border);margin-top:40px}
@@ -89,7 +85,7 @@ footer{text-align:center;color:var(--muted);padding:35px 15px;border-top:1px sol
 <div>
 <span class="tag">49 درساً كاملاً • فحص محتوى Wokwi • فروض (5 نقاط/سؤال) • إرسال تلقائي للأستاذ</span>
 <h1>49 درساً في الأردوينو، الحساسات، المحركات، والبرمجة بنظام تحقق صارم</h1>
-<p>يتضمن المسار 49 درساً كاملاً وفروضاً دورية (5 نقاط لكل سؤال)، مع قفل تسلسلي وفحص لمحتوى مشروع Wokwi لمنع المشاريع الخاوية، إضافة إلى <strong>نظام الشات</strong> الذي يرسل رسالة التلميذ تلقائياً إلى الأستاذ عبر النظام دون توجيه التلميذ لواتساب.</p>
+<p>يتضمن المسار 49 درساً كاملاً وفروضاً دورية (5 نقاط لكل سؤال)، مع قفل تسلسلي وفحص لمحتوى مشروع Wokwi لمنع المشاريع الخاوية، إضافة إلى <strong>نظام الشات</strong> الذي يرسل رسالة التلميذ تلقائياً إلى الأستاذ عبر النظام.</p>
 <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
 <button id="startBtn" type="button" class="primary">ابدأ الدرس 1 من 49 ←</button>
 <button id="goChatBtn" type="button" class="chat-btn">افتح شات التلاميذ 💬</button>
@@ -170,25 +166,6 @@ footer{text-align:center;color:var(--muted);padding:35px 15px;border-top:1px sol
 <button type="button" class="chat-btn" id="sendStudentMsgBtn">إرسال عبر النظام إلى الأستاذ 📩</button>
 </div>
 <div id="chatSendFeedback" class="feedback"></div>
-
-<h3 style="margin-top:22px">سجل الأسئلة والرسائل في هذا الجهاز</h3>
-<div class="chat-messages" id="chatMessagesList"></div>
-
-<div class="notice" style="margin-top:24px">
-<strong>🔒 إعدادات الاستقبال التلقائي الخاصة بالأستاذ (مخفية عن التلاميذ):</strong>
-<p class="muted" style="margin:4px 0 8px;font-size:13px">أدخل الرمز السري للأستاذ لضبط رابط الاستقبال التلقائي ليصلك السؤال مباشرة من النظام دون إظهار بياناتك للتلميذ.</p>
-<div id="teacherUnlockBox" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-<input type="password" id="teacherPinInput" placeholder="أدخل الرمز السري للأستاذ" style="max-width:280px;margin:0">
-<button type="button" id="unlockTeacherBtn">فتح إعدادات الأستاذ</button>
-<span id="teacherPinMsg" class="muted" style="font-size:13px"></span>
-</div>
-<div id="teacherPrivatePanel" class="hidden" style="margin-top:10px">
-<input type="password" id="teacherEndpointSecret" placeholder="رابط الاستقبال التلقائي (https://script.google.com/macros/s/.../exec)">
-<button type="button" id="saveTeacherContactBtn" style="margin-top:6px">حفظ إعداد الاستقبال التلقائي</button>
-<button type="button" id="lockTeacherBtn" style="margin-top:6px">إخفاء وإغلاق الإعدادات</button>
-<span id="contactSavedMsg" class="muted" style="margin-inline-start:10px"></span>
-</div>
-</div>
 </div>
 </section>
 
@@ -229,8 +206,7 @@ const LESSON_QUIZ_PTS = 20;
 const LESSON_WOKWI_PTS = 30;
 const LESSON_COMPLETE_PTS = 50;
 const EXAM_PER_QUESTION_PTS = 5;
-const TEACHER_PASSCODE = "2222";
-const DEFAULT_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwLssxeI2sWCcuVKTBNyUEaMeu5pw-BOjFDZTz8v5Z-JO2rJdSz5f-3b3uLjDRafFhM-A/exec";
+const DEFAULT_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxX3KDxsDFyNWtjl4bo0kNp-kgPLohKfKTLM5c2RufAE8k3T8yiFj_QO4eGN2wawyHhEg/exec";
 
 const lessons = [
   {cat:"boards",icon:"📘",title:"أردوينو (1): Arduino Uno R3 بالتفصيل",desc:"المتحكم ATmega328P، المنافذ الرقمية والتماثلية، وفحص محتوى مشروع Wokwi.",theory:["تعتمد Arduino Uno R3 على ATmega328P بتردد 16 MHz وذاكرة Flash بحجم 32KB.","تضم 14 منفذاً رقمياً (6 منها PWM) و6 مداخل تماثلية A0–A5."],wokwiTask:"أنشئ مشروع Arduino Uno في Wokwi مع LED ومقاومة على المنفذ 13 وكود يحتوي على setup وloop، ثم الصق رابط المشروع وافحص محتواه.",codeDetail:"• const int pinLed = 13; يحدد المنفذ.\n• pinMode(pinLed, OUTPUT); يضبطه كإخراج.\n• digitalWrite يشغّل ويطفئ LED.",code:"const int pinLed = 13;\nvoid setup(){pinMode(pinLed,OUTPUT);}\nvoid loop(){digitalWrite(pinLed,HIGH);delay(500);digitalWrite(pinLed,LOW);delay(500);}",question:"كم عدد المداخل التماثلية في لوحة Arduino Uno R3؟",answers:["6 مداخل تماثلية (A0–A5)","مدخل واحد","20 مدخلاً"],correct:0},
@@ -343,8 +319,6 @@ let examsPassed = JSON.parse(localStorage.getItem("rob49_ex_pass") || "[]");
 let examScores = JSON.parse(localStorage.getItem("rob49_ex_scores") || "{}");
 let wokwiLinks = JSON.parse(localStorage.getItem("rob49_links") || "{}");
 let wokwiSnippets = JSON.parse(localStorage.getItem("rob49_snippets") || "{}");
-let chatMessages = JSON.parse(localStorage.getItem("rob49_chat_msgs") || "[]");
-let teacherAutoConfig = JSON.parse(localStorage.getItem("rob49_auto_endpoint") || JSON.stringify({endpoint: DEFAULT_APPS_SCRIPT_URL}));
 let current = -1, selected = -1, currentFilter = "all", currentExam = -1;
 
 function save() {
@@ -355,8 +329,6 @@ function save() {
   localStorage.setItem("rob49_ex_scores", JSON.stringify(examScores));
   localStorage.setItem("rob49_links", JSON.stringify(wokwiLinks));
   localStorage.setItem("rob49_snippets", JSON.stringify(wokwiSnippets));
-  localStorage.setItem("rob49_chat_msgs", JSON.stringify(chatMessages));
-  localStorage.setItem("rob49_auto_endpoint", JSON.stringify(teacherAutoConfig));
 }
 
 function isStrictWokwiProjectUrl(url) {
@@ -405,57 +377,11 @@ function showPage(name) {
   ["homePage", "lessonsPage", "lessonPage", "examPage", "chatPage", "progressPage", "aboutPage"].forEach(id => document.getElementById(id).classList.add("hidden"));
   document.getElementById(name + "Page").classList.remove("hidden");
   if (name === "home" || name === "lessons" || name === "progress") renderAll();
-  if (name === "chat") renderChat();
   window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
-function renderChat() {
-  const listEl = document.getElementById("chatMessagesList");
-  if (!chatMessages.length) {
-    listEl.innerHTML = `<p class="muted" style="margin:0">لا توجد رسائل في هذا الجهاز بعد. اكتب سؤالك ليرسله النظام تلقائياً إلى الأستاذ.</p>`;
-    return;
-  }
-  listEl.innerHTML = chatMessages.slice().reverse().map(m => `
-    <div class="msg-item">
-      <div class="msg-meta">
-        <span><strong>${escapeHtml(m.name)}</strong> • <span class="tag">${escapeHtml(m.topic)}</span> • <span class="tag pts-tag">${escapeHtml(m.deliveryStatus)}</span></span>
-        <span>${escapeHtml(m.time)}</span>
-      </div>
-      <div>${escapeHtml(m.text)}</div>
-    </div>
-  `).join("");
 }
 
 function escapeHtml(str) {
   return String(str).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
-}
-
-function unlockTeacherPanel() {
-  const pin = (document.getElementById("teacherPinInput").value || "").trim();
-  const msg = document.getElementById("teacherPinMsg");
-  if (pin !== TEACHER_PASSCODE) {
-    msg.style.color = "#fca5a5";
-    msg.textContent = "الرمز السري غير صحيح.";
-    return;
-  }
-  msg.style.color = "#6ee7b7";
-  msg.textContent = "تم فتح إعدادات الأستاذ.";
-  document.getElementById("teacherEndpointSecret").value = teacherAutoConfig.endpoint || DEFAULT_APPS_SCRIPT_URL;
-  document.getElementById("teacherPrivatePanel").classList.remove("hidden");
-}
-
-function lockTeacherPanel() {
-  document.getElementById("teacherPrivatePanel").classList.add("hidden");
-  document.getElementById("teacherPinInput").value = "";
-  document.getElementById("teacherEndpointSecret").value = "";
-  document.getElementById("teacherPinMsg").textContent = "تم إغلاق وإخفاء الإعدادات.";
-}
-
-function saveTeacherContact() {
-  const endpoint = (document.getElementById("teacherEndpointSecret").value || "").trim();
-  teacherAutoConfig = { endpoint };
-  save();
-  document.getElementById("contactSavedMsg").textContent = "✓ تم حفظ إعداد الاستقبال التلقائي";
 }
 
 async function handleSendStudentMessage() {
@@ -471,34 +397,21 @@ async function handleSendStudentMessage() {
   }
 
   const nowStr = new Date().toLocaleString("ar-MA");
-  const targetUrl = (teacherAutoConfig.endpoint || DEFAULT_APPS_SCRIPT_URL).trim();
-  let deliveryStatus = "محفوظ في الشات (بانتظار ربط نقطة الاستقبال التلقائي)";
 
-  if (targetUrl && /^https?:\/\//i.test(targetUrl)) {
-    try {
-      await fetch(targetUrl, {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ student: name, topic, time: nowStr, message: text })
-      });
-      deliveryStatus = "تم الإرسال تلقائياً للأستاذ عبر النظام";
-      fb.style.color = "#35c58b";
-      fb.textContent = "✓ تم إرسال رسالتك تلقائياً إلى الأستاذ عبر النظام.";
-    } catch (err) {
-      deliveryStatus = "تعذر الاتصال بنقطة الاستقبال التلقائي";
-      fb.style.color = "#ffb36b";
-      fb.textContent = "تم حفظ الرسالة محلياً، لكن تعذر الاتصال التلقائي بنقطة الاستقبال.";
-    }
-  } else {
-    fb.style.color = "#ffd166";
-    fb.textContent = "تم تسجيل الرسالة في الشات. أضف رابط الاستقبال التلقائي في إعدادات الأستاذ ليقوم النظام بالإرسال التلقائي في الخلفية.";
+  try {
+    await fetch(DEFAULT_APPS_SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ student: name, topic, time: nowStr, message: text })
+    });
+    fb.style.color = "#35c58b";
+    fb.textContent = "✓ تم إرسال رسالتك إلى الأستاذ بنجاح.";
+    document.getElementById("studentMsgInput").value = "";
+  } catch (err) {
+    fb.style.color = "#ffb36b";
+    fb.textContent = "تعذر الاتصال حالياً، حاول مرة أخرى.";
   }
-
-  chatMessages.push({ name, topic, text, time: nowStr, deliveryStatus });
-  save();
-  renderChat();
-  document.getElementById("studentMsgInput").value = "";
 }
 
 function lessonCard(i) {
@@ -857,9 +770,6 @@ document.getElementById("goExamsBtn").addEventListener("click", () => {
 });
 document.getElementById("backLessonsBtn").addEventListener("click", () => showPage("lessons"));
 document.getElementById("backFromExamBtn").addEventListener("click", () => showPage("lessons"));
-document.getElementById("unlockTeacherBtn").addEventListener("click", unlockTeacherPanel);
-document.getElementById("lockTeacherBtn").addEventListener("click", lockTeacherPanel);
-document.getElementById("saveTeacherContactBtn").addEventListener("click", saveTeacherContact);
 document.getElementById("sendStudentMsgBtn").addEventListener("click", handleSendStudentMessage);
 document.getElementById("resetBtn").addEventListener("click", resetProgress);
 
@@ -880,7 +790,6 @@ document.addEventListener("click", e => {
 });
 
 renderAll();
-renderChat();
 </script>
 </body>
 </html>
