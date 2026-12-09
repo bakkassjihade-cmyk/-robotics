@@ -1499,6 +1499,145 @@ async function speakTutorText(rawText) {
   }
   speakWithBrowserFallback(cleanText, sessionId);
 }
+    currentTutorAbortController = null;
+  }
+  if (currentTutorAudio) {
+    try {
+      currentTutorAudio.pause();
+      currentTutorAudio.currentTime = 0;
+    } catch (e) {}
+    currentTutorAudio = null;
+  }
+  if ("speechSynthesis" in window) {
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+  }
+  const statusEl = document.getElementById("tutorVoiceStatus");
+  if (statusEl) statusEl.textContent = "جاهز للشرح الصوتي";
+}
+
+/* تنظيف النص العربي وتجهيزه للنطق الصحيح باللغة العربية */
+function sanitizeArabicSpeechText(rawText) {
+  return String(rawText || "")
+    .replace(/[🎬💻🔌🧪💡•✓✗⚠️⛔]/g, " ")
+    .replace(/https?:\/\/\S+/g, " ")
+    .replace(/\b(void|setup|loop|int|float|bool|const|long|char|return|for|while|do|switch|case|break|default|if|else|pinMode|digitalWrite|digitalRead|analogRead|analogWrite|Serial|begin|print|println|read|available|delay|delayMicroseconds|millis|map|pulseIn|tone|noTone|Wire|SPI|Servo|Stepper|attach|write|step|setSpeed|INPUT|OUTPUT|INPUT_PULLUP|HIGH|LOW|FALLING|RISING|CHANGE|volatile)\b/g, " ")
+    .replace(/[A-Za-z_][A-Za-z0-9_]*\s*\([^)]*\)/g, " ")
+    .replace(/[A-Za-z0-9_]+/g, " ")
+    .replace(/[{}()[\];:=<>+\-*/&|!~^%.,?؟،؛"'\\]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function pickArabicVoice() {
+  if (!("speechSynthesis" in window)) return null;
+  const voices = window.speechSynthesis.getVoices() || [];
+  return (
+    voices.find(v => /^ar(-|_|$)/i.test(v.lang) && /natural|neural|google|microsoft|majed|tarik|hoda|salma|naayf/i.test(v.name)) ||
+    voices.find(v => /^ar(-|_|$)/i.test(v.lang)) ||
+    null
+  );
+}
+
+function speakWithBrowserFallback(cleanText) {
+  const statusEl = document.getElementById("tutorVoiceStatus");
+  const arVoice = pickArabicVoice();
+  const sentences = cleanText
+    .split(/[.!؟،\n]+/)
+    .map(s => s.trim())
+    .filter(Boolean);
+
+  const chunks = sentences.length ? sentences : [cleanText];
+  let idx = 0;
+
+  if (arVoice && "speechSynthesis" in window) {
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+
+    function speakNextLocalChunk() {
+      if (idx >= chunks.length) {
+        if (statusEl) statusEl.textContent = "✓ انتهى الشرح الصوتي";
+        return;
+      }
+      const utter = new SpeechSynthesisUtterance(chunks[idx]);
+      idx++;
+      utter.voice = arVoice;
+      utter.lang = arVoice.lang || "ar-SA";
+      utter.rate = 0.95;
+      utter.pitch = 1.0;
+      utter.onstart = () => {
+        if (statusEl) statusEl.textContent = "🔊 المساعد يتحدث بالعربية...";
+      };
+      utter.onend = () => {
+        speakNextLocalChunk();
+      };
+      utter.onerror = () => {
+        speakNextLocalChunk();
+      };
+      try {
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        if (statusEl) statusEl.textContent = "تعذر تشغيل الصوت، تأكد من رفع مستوى الصوت في الجهاز.";
+      }
+    }
+
+    setTimeout(speakNextLocalChunk, 60);
+    return;
+  }
+
+  /* مسار صوتي مباشر عبر خدمة نطق عربية عند غياب صوت عربي مثبت في الجهاز */
+  currentTutorAbortController = new AbortController();
+
+  async function playCloudArabicChunks() {
+    if (statusEl) statusEl.textContent = "⏳ جاري تجهيز الصوت العربي...";
+    for (let i = 0; i < chunks.length; i++) {
+      if (currentTutorAbortController && currentTutorAbortController.signal.aborted) return;
+      const chunkText = chunks[i].slice(0, 180);
+      const encoded = encodeURIComponent(chunkText);
+      const ttsUrl = `https://translate.google.com/translate_tts?ie=UTF-8&tl=ar&client=tw-ob&q=${encoded}`;
+
+      try {
+        await new Promise((resolve, reject) => {
+          const audio = new Audio(ttsUrl);
+          currentTutorAudio = audio;
+          audio.onplay = () => {
+            if (statusEl) statusEl.textContent = "🔊 المساعد يتحدث بالعربية...";
+          };
+          audio.onended = () => resolve();
+          audio.onerror = () => reject(new Error("Audio load failed"));
+          audio.play().catch(reject);
+        });
+      } catch (err) {
+        if ("speechSynthesis" in window) {
+          try {
+            const utter = new SpeechSynthesisUtterance(chunkText);
+            utter.lang = "ar-SA";
+            utter.rate = 0.95;
+            if (statusEl) statusEl.textContent = "🔊 المساعد يتحدث الآن...";
+            window.speechSynthesis.speak(utter);
+          } catch (e) {}
+        }
+        if (statusEl) {
+          statusEl.textContent = "⚠️ لم يتم العثور على صوت عربي مثبت على الجهاز، ولا يمكن الوصول لخادم الصوت حالياً.";
+        }
+        return;
+      }
+    }
+    if (statusEl) statusEl.textContent = "✓ انتهى الشرح الصوتي";
+  }
+
+  playCloudArabicChunks();
+}
+
+/* تشغيل صوت المساعد الذكي بالعربية فوراً */
+async function speakTutorText(rawText) {
+  stopTutorVoice();
+  const statusEl = document.getElementById("tutorVoiceStatus");
+  const cleanText = sanitizeArabicSpeechText(rawText);
+  if (!cleanText) {
+    if (statusEl) statusEl.textContent = "لا يوجد نص عربي لنطقه.";
+    return;
+  }
+  speakWithBrowserFallback(cleanText);
+}
 
 if ("speechSynthesis" in window && typeof window.speechSynthesis.addEventListener === "function") {
   window.speechSynthesis.addEventListener("voiceschanged", () => {
